@@ -51,6 +51,13 @@
             transition: background 0.3s ease;
         }
 
+        /* ================= TRANG TỔNG HỢP CỦA NHÓM ================= */
+        #groupPortal {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
         header {
             text-align: center;
             padding: 30px 20px;
@@ -101,9 +108,7 @@
             transition: transform 0.2s;
         }
 
-        .theme-btn:hover {
-            transform: scale(1.15);
-        }
+        .theme-btn:hover { transform: scale(1.15); }
 
         nav {
             display: flex;
@@ -154,10 +159,10 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* --- LƯỚI THÀNH VIÊN --- */
+        /* Lưới thành viên */
         .grid-container {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 24px;
         }
 
@@ -172,13 +177,11 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 12px;
-            transition: transform .2s ease, box-shadow .2s ease;
+            gap: 10px;
+            transition: transform .2s ease;
         }
 
-        .card:hover {
-            transform: translateY(-4px);
-        }
+        .card:hover { transform: translateY(-4px); }
 
         .card img {
             width: 112px;
@@ -190,28 +193,27 @@
         }
 
         .member-name {
-            font-size: 1.2rem;
+            font-size: 1.25rem;
             font-weight: 700;
             color: var(--text-color);
+            margin-top: 4px;
         }
 
-        .member-role-badge {
-            font-size: 0.88rem;
+        .member-class {
+            font-size: 0.95rem;
             font-weight: 600;
-            padding: 4px 12px;
-            border-radius: 12px;
-            background: var(--accent);
-            color: var(--text-color);
+            opacity: 0.8;
+            margin-bottom: 6px;
         }
 
         .btn {
             background: var(--primary);
             color: white;
             border: none;
-            padding: 10px 20px;
-            border-radius: 14px;
+            padding: 11px 22px;
+            border-radius: 16px;
             font-weight: 700;
-            font-size: 0.95rem;
+            font-size: 0.96rem;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
@@ -226,117 +228,7 @@
             filter: brightness(1.05);
         }
 
-        .btn-back {
-            background: var(--card-bg);
-            color: var(--text-color);
-            border: 2px solid var(--secondary);
-            margin-bottom: 20px;
-        }
-
-        .btn-back:hover {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
-        }
-
-        /* --- TRANG CÁ NHÂN RIÊNG BIỆT (KHÔNG PHẢI MODAL/BẢNG POPUP) --- */
-        .profile-page-container {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .profile-hero-card {
-            background: var(--card-bg);
-            border-radius: 28px;
-            padding: 36px 24px;
-            text-align: center;
-            box-shadow: var(--shadow);
-            border: 2px solid var(--accent);
-        }
-
-        .profile-hero-avatar {
-            width: 135px;
-            height: 135px;
-            object-fit: cover;
-            border-radius: 50%;
-            border: 5px solid var(--primary);
-            box-shadow: 0 6px 18px rgba(0,0,0,0.1);
-            margin-bottom: 14px;
-        }
-
-        .profile-hero-name {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 8px;
-        }
-
-        .profile-hero-role {
-            display: inline-block;
-            padding: 6px 16px;
-            border-radius: 20px;
-            background: var(--accent);
-            font-weight: 700;
-            font-size: 0.95rem;
-        }
-
-        .profile-body-card {
-            background: var(--card-bg);
-            border-radius: 28px;
-            padding: 28px;
-            box-shadow: var(--shadow);
-            border: 2px solid var(--accent);
-        }
-
-        .profile-pills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 22px;
-            justify-content: center;
-        }
-
-        .profile-pill {
-            background: var(--primary);
-            color: white;
-            padding: 8px 16px;
-            border-radius: 14px;
-            font-weight: 700;
-            font-size: 0.9rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .profile-info-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 18px;
-        }
-
-        .profile-info-box {
-            background: var(--bg-color);
-            border: 1.5px solid var(--accent);
-            border-radius: 18px;
-            padding: 18px 20px;
-        }
-
-        .profile-info-box h4 {
-            color: var(--primary);
-            font-size: 1.05rem;
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .profile-info-box p {
-            line-height: 1.6;
-            font-size: 0.96rem;
-        }
-
-        /* --- LƯỚI BÀI TẬP TỪNG BÀI GIỐNG NHÓM 3 --- */
+        /* Lưới bài tập từng bài */
         .task-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -355,12 +247,10 @@
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            transition: transform 0.2s ease;
         }
 
-        .task-tile:hover {
-            transform: translateY(-4px);
-        }
+        .task-tile:hover { transform: translateY(-4px); }
 
         .task-tile-title {
             font-size: 1.25rem;
@@ -371,20 +261,30 @@
         .task-tile-sub {
             font-size: 0.9rem;
             opacity: 0.8;
-            line-height: 1.4;
         }
 
         .task-tile-btn {
             width: 100%;
             max-width: 170px;
-            border-radius: 14px;
-            padding: 10px 14px;
         }
 
-        /* --- TRANG CHI TIẾT BÀI TẬP --- */
+        /* Chi tiết bài tập */
+        .btn-back {
+            background: var(--card-bg);
+            color: var(--text-color);
+            border: 2px solid var(--secondary);
+            margin-bottom: 18px;
+        }
+
+        .btn-back:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
         .task-detail-card {
             background: var(--card-bg);
-            padding: 28px;
+            padding: 26px;
             border-radius: 26px;
             box-shadow: var(--shadow);
             border: 2px solid var(--accent);
@@ -426,78 +326,226 @@
             opacity: 0.75;
         }
 
+        /* ================= TRANG CÁ NHÂN ĐỘC LẬP (GIỐNG NHÓM 3) ================= */
+        #standaloneProfilePage {
+            display: none;
+            min-height: 100vh;
+            padding: 24px 16px 50px;
+            background: var(--p-bg, #fffbeb);
+            color: var(--p-text, #4a4238);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .sp-wrapper {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .sp-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .sp-back-btn {
+            background: #ffffff;
+            color: var(--p-accent, #eab308);
+            border: 2px solid var(--p-accent, #eab308);
+            padding: 9px 18px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: all 0.2s ease;
+        }
+
+        .sp-back-btn:hover {
+            background: var(--p-accent, #eab308);
+            color: #ffffff;
+        }
+
+        /* Khối 1: Avatar + Tên lớn ở giữa */
+        .sp-hero-box {
+            background: #ffffff;
+            border-radius: 26px;
+            padding: 36px 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+        }
+
+        .sp-avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--p-accent, #eab308);
+            padding: 4px;
+            background: #fff;
+            margin-bottom: 14px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+        }
+
+        .sp-name {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--p-accent, #eab308);
+            margin-bottom: 6px;
+        }
+
+        .sp-subtitle {
+            font-size: 1rem;
+            font-weight: 600;
+            opacity: 0.75;
+        }
+
+        /* Khối 2: Thanh menu con + Nội dung từng mục */
+        .sp-content-box {
+            background: #ffffff;
+            border-radius: 26px;
+            padding: 28px 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+        }
+
+        .sp-nav-pills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 26px;
+        }
+
+        .sp-pill {
+            background: var(--p-soft, #fef3c7);
+            color: var(--p-text, #4a4238);
+            border: none;
+            padding: 10px 18px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .sp-pill.active, .sp-pill:hover {
+            background: var(--p-accent, #eab308);
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 14px rgba(0,0,0,0.12);
+        }
+
+        .sp-section-panel {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .sp-section-panel.active {
+            display: block;
+        }
+
+        .sp-panel-card {
+            background: var(--p-bg, #fffbeb);
+            border-radius: 20px;
+            padding: 24px;
+            line-height: 1.75;
+            font-size: 1.02rem;
+        }
+
+        .sp-panel-card h3 {
+            color: var(--p-accent, #eab308);
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sp-cover-img {
+            width: 100%;
+            max-width: 340px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 18px;
+            margin-top: 14px;
+            border: 3px solid #fff;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+        }
+
         @media (max-width: 520px) {
             h1 { font-size: 1.7rem; }
             .task-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
-            .task-tile { padding: 20px 12px; }
-            .doc-iframe-container iframe { height: 480px; }
+            .sp-name { font-size: 1.65rem; }
+            .sp-pill { padding: 8px 14px; font-size: 0.88rem; }
         }
     </style>
 </head>
 <body data-theme="pink">
 
-    <header>
-        <div class="theme-selector" title="Đổi màu giao diện">
-            <div class="theme-btn" style="background: #ff85a1;" onclick="setTheme('pink')"></div>
-            <div class="theme-btn" style="background: #4ade80;" onclick="setTheme('mint')"></div>
-            <div class="theme-btn" style="background: #c084fc;" onclick="setTheme('lavender')"></div>
-        </div>
-        <h1>✨ Nhóm 4 Tin Học 12 Sinh ✨</h1>
-        <p class="subtitle">Chúng em yêu tin học :333</p>
-        
-        <div class="github-box">
-            Link github:<br>
-            <a href="https://github.com/boiazu/Website-nhom-4" target="_blank" rel="noopener noreferrer">
-                https://github.com/boiazu/Website-nhom-4
-            </a>
-        </div>
-    </header>
+    <!-- ================= PHẦN 1: TRANG TỔNG HỢP NHÓM 4 ================= -->
+    <div id="groupPortal">
+        <header>
+            <div class="theme-selector" title="Đổi màu giao diện">
+                <div class="theme-btn" style="background: #ff85a1;" onclick="setTheme('pink')"></div>
+                <div class="theme-btn" style="background: #4ade80;" onclick="setTheme('mint')"></div>
+                <div class="theme-btn" style="background: #c084fc;" onclick="setTheme('lavender')"></div>
+            </div>
+            <h1>✨ Nhóm 4 Tin Học 12 Sinh ✨</h1>
+            <p class="subtitle">Chúng em yêu tin học :333</p>
+            
+            <div class="github-box">
+                Link github:<br>
+                <a href="https://github.com/boiazu/Website-nhom-4" target="_blank" rel="noopener noreferrer">
+                    https://github.com/boiazu/Website-nhom-4
+                </a>
+            </div>
+        </header>
 
-    <nav id="mainNav">
-        <button class="tab-btn active" id="navMembers" onclick="showMembersList()">
-            <i class="fa-solid fa-users"></i> Thành viên nhóm
-        </button>
-        <button class="tab-btn" id="navTasks" onclick="showTasksList()">
-            <i class="fa-solid fa-book-open"></i> Danh sách Bài tập
-        </button>
-    </nav>
-
-    <main>
-        <!-- TRANG 1: DANH SÁCH THÀNH VIÊN -->
-        <section id="membersView" class="view-section active">
-            <div class="grid-container" id="memberGrid"></div>
-        </section>
-
-        <!-- TRANG 2: TRANG CÁ NHÂN CỦA TỪNG THÀNH VIÊN (HIỆN RA TRANG KHÁC, KHÔNG PHẢI BẢNG POPUP) -->
-        <section id="memberProfileView" class="view-section">
-            <button class="btn btn-back" onclick="showMembersList()">
-                <i class="fa-solid fa-arrow-left"></i> Quay lại danh sách thành viên
+        <nav>
+            <button class="tab-btn active" id="navMembers" onclick="showMembersList()">
+                <i class="fa-solid fa-users"></i> Thành viên nhóm
             </button>
-            <div id="memberProfileContent" class="profile-page-container"></div>
-        </section>
-
-        <!-- TRANG 3: DANH SÁCH BÀI TẬP DẠNG TỪNG BÀI -->
-        <section id="tasksView" class="view-section">
-            <div class="task-grid" id="exerciseGrid"></div>
-        </section>
-
-        <!-- TRANG 4: CHI TIẾT TỪNG BÀI TẬP -->
-        <section id="taskDetailView" class="view-section">
-            <button class="btn btn-back" onclick="showTasksList()">
-                <i class="fa-solid fa-arrow-left"></i> Quay lại danh sách bài tập
+            <button class="tab-btn" id="navTasks" onclick="showTasksList()">
+                <i class="fa-solid fa-book-open"></i> Danh sách Bài tập
             </button>
-            <div id="taskDetailContent" class="task-detail-card"></div>
-        </section>
-    </main>
+        </nav>
 
-    <footer>
-        <p>Made with 💖 by Nhóm 4 Tin Học 12 Sinh | Trường THPT Chuyên Bến Tre</p>
-    </footer>
+        <main>
+            <section id="membersView" class="view-section active">
+                <div class="grid-container" id="memberGrid"></div>
+            </section>
+
+            <section id="tasksView" class="view-section">
+                <div class="task-grid" id="exerciseGrid"></div>
+            </section>
+
+            <section id="taskDetailView" class="view-section">
+                <button class="btn btn-back" onclick="showTasksList()">
+                    <i class="fa-solid fa-arrow-left"></i> Quay lại danh sách bài tập
+                </button>
+                <div id="taskDetailContent" class="task-detail-card"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Made with 💖 by Nhóm 4 Tin Học 12 Sinh | Trường THPT Chuyên Bến Tre</p>
+        </footer>
+    </div>
+
+    <!-- ================= PHẦN 2: TRANG CÁ NHÂN ĐỘC LẬP TỪNG THÀNH VIÊN ================= -->
+    <div id="standaloneProfilePage"></div>
 
     <script>
         // =========================================================================
-        // DỮ LIỆU CỐ ĐỊNH TRONG CODE (ĐÃ KHÓA CHỈNH SỬA TRÊN GIAO DIỆN WEB)
-        // Bạn có thể thêm Bài 8, Bài 9, Bài 10... vào danh sách exerciseData dưới đây
+        // DỮ LIỆU BÀI TẬP & THÀNH VIÊN (KHÓA CHỈNH SỬA TRÊN WEB)
         // =========================================================================
         const exerciseData = [
             {
@@ -534,60 +582,71 @@
 
         const members = [
             {
+                slug: "le-nhat-quy",
                 name: "Lê Nhật Quý",
                 role: "Nhóm Trưởng & Code",
                 className: "Lớp: 12 Sinh",
                 avatar: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6UNs71GhYTAKIlEN0apEq0oNyCHzH_-uWOdoqXex3bOku5MNxHPrDAhvO&s=10",
-                hobby: "Calisthenics, Sinh học",
-                bio: "Nhóm trưởng kiêm người xây dựng website, phụ trách lập trình và kết nối các thành viên trong quá trình thực hiện dự án.",
+                theme: { bg: "#eff6ff", accent: "#3b82f6", soft: "#dbeafe", text: "#1e3a8a" },
+                welcome: "Chào mừng bạn ghé thăm góc nhỏ của Quý! Mình là nhóm trưởng kiêm phụ trách lập trình website của Nhóm 4.",
+                bio: "Nhóm trưởng kiêm người xây dựng website, phụ trách lập trình và kết nối các thành viên trong quá trình thực hiện dự án Tin học 12.",
+                hobby: "Calisthenics, nghiên cứu Sinh học và khám phá công nghệ.",
+                contact: "Thành viên Nhóm 4 – Lớp 12 Sinh, Trường THPT Chuyên Bến Tre.",
                 quote: "Cố gắng hết mình mỗi ngày!"
             },
             {
+                slug: "huynh-kha-han",
                 name: "Huỳnh Khả Hân",
                 role: "Thành viên",
                 className: "Lớp: 12 Sinh",
                 avatar: "https://24hstore.vn/upload_images/images/hinh-nen-con-ran/anh-nen-con-ran-cute-bat-mat.jpg",
-                hobby: "Tìm kiếm tài liệu",
-                bio: "Phụ trách tìm kiếm và chọn lọc tài liệu, hỗ trợ nhóm chuẩn bị nội dung cho các bài tập.",
+                theme: { bg: "#fffbeb", accent: "#eab308", soft: "#fef3c7", text: "#713f12" },
+                welcome: "Xin chào! Mình là Khả Hân, rất vui được đồng hành cùng các bạn trong môn Tin học 12.",
+                bio: "Phụ trách tìm kiếm và chọn lọc tài liệu, hỗ trợ nhóm chuẩn bị nội dung đầy đủ và chính xác cho các bài tập.",
+                hobby: "Tìm kiếm tài liệu, đọc sách và khám phá kiến thức mới.",
+                contact: "Thành viên Nhóm 4 – Lớp 12 Sinh, Trường THPT Chuyên Bến Tre.",
                 quote: "Học hỏi không ngừng."
             },
             {
+                slug: "nguyen-huynh-anh-thu",
                 name: "Nguyễn Huỳnh Anh Thư",
                 role: "Thành viên",
                 className: "Lớp: 12 Sinh",
                 avatar: "https://jbagy.me/wp-content/uploads/2025/03/Hinh-anh-avatar-con-vit-vang-cute-5.jpg",
-                hobby: "Thuyết trình",
-                bio: "Yêu thích thuyết trình, đảm nhận việc truyền tải nội dung của nhóm một cách rõ ràng và sinh động.",
+                theme: { bg: "#fff1f2", accent: "#f43f5e", soft: "#ffe4e6", text: "#881337" },
+                welcome: "Hello mọi người! Mình là Anh Thư đến từ Nhóm 4 Tin học 12 Sinh ✨",
+                bio: "Yêu thích thuyết trình, đảm nhận việc truyền tải nội dung của nhóm một cách rõ ràng, tự tin và sinh động.",
+                hobby: "Thuyết trình, âm nhạc và hoạt động tập thể.",
+                contact: "Thành viên Nhóm 4 – Lớp 12 Sinh, Trường THPT Chuyên Bến Tre.",
                 quote: "Năng lượng tích cực."
             },
             {
+                slug: "le-vu-huu-thinh",
                 name: "Lê Vũ Hữu Thịnh",
                 role: "Thành viên",
                 className: "Lớp: 12 Sinh",
                 avatar: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ22cSlxOgj5iHem4MFzM7jmHY9g2flGwMvjwSGa2eP8w&s",
-                hobby: "Soạn thảo văn bản",
-                bio: "Phụ trách soạn thảo và trình bày văn bản, chú trọng sự rõ ràng và chỉn chu trong từng chi tiết.",
+                theme: { bg: "#f0fdf4", accent: "#22c55e", soft: "#dcfce7", text: "#14532d" },
+                welcome: "Chào bạn! Mình là Hữu Thịnh, phụ trách biên tập và trình bày nội dung cho Nhóm 4.",
+                bio: "Phụ trách soạn thảo và trình bày văn bản, luôn chú trọng sự rõ ràng và chỉn chu trong từng chi tiết.",
+                hobby: "Soạn thảo văn bản, thiết kế bố cục và thể thao.",
+                contact: "Thành viên Nhóm 4 – Lớp 12 Sinh, Trường THPT Chuyên Bến Tre.",
                 quote: "Chỉn chu từng chi tiết."
             },
             {
+                slug: "nguyen-nhat-dang",
                 name: "Nguyễn Nhật Đăng",
                 role: "Thành viên",
                 className: "Lớp: 12 Sinh",
                 avatar: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQaJihaHhgJ4RQWH7BTPlTeomJpJPHFDNxuYIU0pU6XJoKKhYNR33-FgrjZ&s=10",
-                hobby: "Đọc sách, Viết lách",
+                theme: { bg: "#faf5ff", accent: "#a855f7", soft: "#f3e8ff", text: "#581c87" },
+                welcome: "Chào mừng đến với trang cá nhân của Nhật Đăng!",
                 bio: "Yêu thích đọc sách và viết lách, góp phần xây dựng nội dung và lan tỏa tinh thần tích cực trong nhóm.",
+                hobby: "Đọc sách, viết lách và nghe nhạc.",
+                contact: "Thành viên Nhóm 4 – Lớp 12 Sinh, Trường THPT Chuyên Bến Tre.",
                 quote: "Luôn vui vẻ, tích cực."
             }
         ];
-
-        // --- XỬ LÝ GIAO DIỆN & CHUYỂN TRANG ---
-        function setTheme(themeName) {
-            document.body.setAttribute('data-theme', themeName);
-            localStorage.setItem('preferred_theme', themeName);
-        }
-
-        const savedTheme = localStorage.getItem('preferred_theme');
-        if (savedTheme) setTheme(savedTheme);
 
         function escapeHTML(value) {
             return String(value ?? '').replace(/[&<>"']/g, ch => ({
@@ -599,6 +658,14 @@
             }[ch]));
         }
 
+        function setTheme(themeName) {
+            document.body.setAttribute('data-theme', themeName);
+            localStorage.setItem('preferred_theme', themeName);
+        }
+
+        const savedTheme = localStorage.getItem('preferred_theme');
+        if (savedTheme) setTheme(savedTheme);
+
         function getEmbedUrl(url) {
             if (!url) return '';
             if (url.includes('/edit')) {
@@ -607,7 +674,18 @@
             return url;
         }
 
-        function switchView(viewId, activeNavId) {
+        // --- ĐIỀU HƯỚNG GIỮA TRANG NHÓM & TRANG CÁ NHÂN RIÊNG ---
+        function showGroupPortal() {
+            document.getElementById('standaloneProfilePage').style.display = 'none';
+            document.getElementById('groupPortal').style.display = 'flex';
+            if (window.location.hash.startsWith('#member-')) {
+                history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchGroupView(viewId, activeNavId) {
+            showGroupPortal();
             document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
             document.getElementById(viewId).classList.add('active');
 
@@ -615,74 +693,142 @@
             if (activeNavId) {
                 document.getElementById(activeNavId).classList.add('active');
             }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function showMembersList() {
-            switchView('membersView', 'navMembers');
+            switchGroupView('membersView', 'navMembers');
         }
 
         function showTasksList() {
-            switchView('tasksView', 'navTasks');
+            switchGroupView('tasksView', 'navTasks');
         }
 
-        // --- HIỂN THỊ DANH SÁCH THÀNH VIÊN ---
+        // --- MỞ TRANG CÁ NHÂN RIÊNG BIỆT TOÀN MÀN HÌNH ---
+        function openMemberPage(index, updateHash = true) {
+            const m = members[index];
+            if (!m) return;
+
+            if (updateHash) {
+                window.location.hash = `member-${m.slug}`;
+            }
+
+            const page = document.getElementById('standaloneProfilePage');
+            page.style.setProperty('--p-bg', m.theme.bg);
+            page.style.setProperty('--p-accent', m.theme.accent);
+            page.style.setProperty('--p-soft', m.theme.soft);
+            page.style.setProperty('--p-text', m.theme.text);
+
+            page.innerHTML = `
+                <div class="sp-wrapper">
+                    <div class="sp-topbar">
+                        <button class="sp-back-btn" type="button" onclick="showGroupPortal()">
+                            <i class="fa-solid fa-arrow-left"></i> Trang web tổng hợp Nhóm 4
+                        </button>
+                    </div>
+
+                    <div class="sp-hero-box">
+                        <img class="sp-avatar" src="${escapeHTML(m.avatar)}" alt="${escapeHTML(m.name)}" onerror="this.onerror=null;this.src='https://api.dicebear.com/7.x/adventurer/svg?seed=member${index}'">
+                        <h2 class="sp-name">${escapeHTML(m.name)}</h2>
+                        <div class="sp-subtitle">${escapeHTML(m.role)} • ${escapeHTML(m.className)}</div>
+                    </div>
+
+                    <div class="sp-content-box">
+                        <div class="sp-nav-pills">
+                            <button class="sp-pill active" onclick="switchProfileTab(event, 'sp-home')">
+                                <i class="fa-solid fa-house"></i> Trang chủ
+                            </button>
+                            <button class="sp-pill" onclick="switchProfileTab(event, 'sp-about')">
+                                <i class="fa-solid fa-address-card"></i> Về tôi
+                            </button>
+                            <button class="sp-pill" onclick="switchProfileTab(event, 'sp-hobby')">
+                                <i class="fa-solid fa-music"></i> Sở thích
+                            </button>
+                            <button class="sp-pill" onclick="switchProfileTab(event, 'sp-contact')">
+                                <i class="fa-solid fa-phone"></i> Liên lạc
+                            </button>
+                        </div>
+
+                        <div id="sp-home" class="sp-section-panel active">
+                            <div class="sp-panel-card">
+                                <h3><i class="fa-solid fa-sparkles"></i> Chào mừng đến với trang của ${escapeHTML(m.name)}</h3>
+                                <p>${escapeHTML(m.welcome)}</p>
+                                <p style="margin-top: 10px; font-style: italic; font-weight: 600;">“${escapeHTML(m.quote)}”</p>
+                                <img class="sp-cover-img" src="${escapeHTML(m.avatar)}" alt="${escapeHTML(m.name)}">
+                            </div>
+                        </div>
+
+                        <div id="sp-about" class="sp-section-panel">
+                            <div class="sp-panel-card">
+                                <h3><i class="fa-solid fa-user"></i> Giới thiệu bản thân</h3>
+                                <p><strong>Họ và tên:</strong> ${escapeHTML(m.name)}</p>
+                                <p><strong>Đơn vị:</strong> ${escapeHTML(m.className)} – Trường THPT Chuyên Bến Tre</p>
+                                <p><strong>Vai trò trong nhóm:</strong> ${escapeHTML(m.role)}</p>
+                                <p style="margin-top: 10px;">${escapeHTML(m.bio)}</p>
+                            </div>
+                        </div>
+
+                        <div id="sp-hobby" class="sp-section-panel">
+                            <div class="sp-panel-card">
+                                <h3><i class="fa-solid fa-heart"></i> Sở thích & Đam mê</h3>
+                                <p>${escapeHTML(m.hobby)}</p>
+                            </div>
+                        </div>
+
+                        <div id="sp-contact" class="sp-section-panel">
+                            <div class="sp-panel-card">
+                                <h3><i class="fa-solid fa-envelope"></i> Thông tin liên lạc</h3>
+                                <p>${escapeHTML(m.contact)}</p>
+                                <p style="margin-top: 8px;">Website nhóm: <a href="https://github.com/boiazu/Website-nhom-4" target="_blank" rel="noopener noreferrer" style="color: var(--p-accent); font-weight: 700;">Nhóm 4 Tin Học 12 Sinh</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('groupPortal').style.display = 'none';
+            page.style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchProfileTab(event, panelId) {
+            document.querySelectorAll('.sp-pill').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.sp-section-panel').forEach(panel => panel.classList.remove('active'));
+
+            event.currentTarget.classList.add('active');
+            document.getElementById(panelId).classList.add('active');
+        }
+
+        // Hỗ trợ nút Back/Forward của trình duyệt & mở trực tiếp link #member-...
+        function handleHashRoute() {
+            const hash = window.location.hash;
+            if (hash.startsWith('#member-')) {
+                const slug = hash.replace('#member-', '');
+                const idx = members.findIndex(m => m.slug === slug);
+                if (idx !== -1) {
+                    openMemberPage(idx, false);
+                    return;
+                }
+            }
+            showGroupPortal();
+        }
+
+        window.addEventListener('hashchange', handleHashRoute);
+
+        // --- RENDER DANH SÁCH THÀNH VIÊN & BÀI TẬP ---
         function renderMembers() {
             const grid = document.getElementById('memberGrid');
             grid.innerHTML = members.map((m, index) => `
                 <div class="card">
                     <img src="${escapeHTML(m.avatar)}" alt="${escapeHTML(m.name)}" onerror="this.onerror=null;this.src='https://api.dicebear.com/7.x/adventurer/svg?seed=member${index}'">
                     <div class="member-name">${escapeHTML(m.name)}</div>
-                    <div class="member-role-badge">${escapeHTML(m.className || 'Lớp: 12 Sinh')}</div>
+                    <div class="member-class">${escapeHTML(m.className)}</div>
                     <button class="btn" type="button" onclick="openMemberPage(${index})">
-                        <i class="fa-solid fa-user"></i> Xem trang cá nhân
+                        Xem trang cá nhân
                     </button>
                 </div>
             `).join('');
         }
 
-        // --- MỞ TRANG CÁ NHÂN RIÊNG CỦA TỪNG BẠN ---
-        function openMemberPage(index) {
-            const m = members[index];
-            if (!m) return;
-
-            const container = document.getElementById('memberProfileContent');
-            container.innerHTML = `
-                <div class="profile-hero-card">
-                    <img class="profile-hero-avatar" src="${escapeHTML(m.avatar)}" alt="${escapeHTML(m.name)}" onerror="this.onerror=null;this.src='https://api.dicebear.com/7.x/adventurer/svg?seed=member${index}'">
-                    <h2 class="profile-hero-name">${escapeHTML(m.name)}</h2>
-                    <span class="profile-hero-role">${escapeHTML(m.role)} • ${escapeHTML(m.className || 'Lớp: 12 Sinh')}</span>
-                </div>
-
-                <div class="profile-body-card">
-                    <div class="profile-pills">
-                        <span class="profile-pill"><i class="fa-solid fa-house"></i> Trang chủ</span>
-                        <span class="profile-pill"><i class="fa-solid fa-address-card"></i> Về tôi</span>
-                        <span class="profile-pill"><i class="fa-solid fa-music"></i> Sở thích</span>
-                        <span class="profile-pill"><i class="fa-solid fa-quote-left"></i> Slogan</span>
-                    </div>
-
-                    <div class="profile-info-grid">
-                        <div class="profile-info-box">
-                            <h4><i class="fa-solid fa-user-astronaut"></i> Giới thiệu bản thân</h4>
-                            <p>${escapeHTML(m.bio || 'Thành viên năng động của Nhóm 4 Tin học 12 Sinh.')}</p>
-                        </div>
-                        <div class="profile-info-box">
-                            <h4><i class="fa-solid fa-heart"></i> Sở thích</h4>
-                            <p>${escapeHTML(m.hobby || 'Học tập và khám phá Tin học')}</p>
-                        </div>
-                        <div class="profile-info-box">
-                            <h4><i class="fa-solid fa-sparkles"></i> Slogan cá nhân</h4>
-                            <p>"${escapeHTML(m.quote || 'Cố gắng hết mình mỗi ngày!')}"</p>
-                        </div>
-                    </div>
-                </div>
-            `;
-
-            switchView('memberProfileView', 'navMembers');
-        }
-
-        // --- HIỂN THỊ DANH SÁCH BÀI TẬP TỪNG Ô GIỐNG NHÓM 3 ---
         function renderExercises() {
             const grid = document.getElementById('exerciseGrid');
             grid.innerHTML = exerciseData.map((task, index) => `
@@ -696,7 +842,6 @@
             `).join('');
         }
 
-        // --- MỞ TRANG XEM NỘI DUNG TỪNG BÀI TẬP ---
         function openTaskPage(index) {
             const task = exerciseData[index];
             if (!task) return;
@@ -718,11 +863,12 @@
                 </div>
             `;
 
-            switchView('taskDetailView', 'navTasks');
+            switchGroupView('taskDetailView', 'navTasks');
         }
 
         renderMembers();
         renderExercises();
+        handleHashRoute();
     </script>
 </body>
 </html>
