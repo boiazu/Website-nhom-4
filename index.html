@@ -362,7 +362,6 @@
             transform: translateY(-4px);
         }
 
-        
         .task-tile-title {
             font-size: 1.25rem;
             font-weight: 700;
@@ -387,3 +386,344 @@
             background: var(--card-bg);
             padding: 28px;
             border-radius: 26px;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--accent);
+        }
+
+        .task-detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .task-detail-header h2 {
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .doc-iframe-container {
+            margin-top: 16px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid var(--accent);
+            background: #fff;
+        }
+
+        .doc-iframe-container iframe {
+            width: 100%;
+            height: 620px;
+            border: none;
+            display: block;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+            opacity: 0.75;
+        }
+
+        @media (max-width: 520px) {
+            h1 { font-size: 1.7rem; }
+            .task-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+            .task-tile { padding: 20px 12px; }
+            .doc-iframe-container iframe { height: 480px; }
+        }
+    </style>
+</head>
+<body data-theme="pink">
+
+    <header>
+        <div class="theme-selector" title="Đổi màu giao diện">
+            <div class="theme-btn" style="background: #ff85a1;" onclick="setTheme('pink')"></div>
+            <div class="theme-btn" style="background: #4ade80;" onclick="setTheme('mint')"></div>
+            <div class="theme-btn" style="background: #c084fc;" onclick="setTheme('lavender')"></div>
+        </div>
+        <h1>✨ Nhóm 4 Tin Học 12 Sinh ✨</h1>
+        <p class="subtitle">Chúng em yêu tin học :333</p>
+        
+        <div class="github-box">
+            Link github:<br>
+            <a href="https://github.com/boiazu/Website-nhom-4" target="_blank" rel="noopener noreferrer">
+                https://github.com/boiazu/Website-nhom-4
+            </a>
+        </div>
+    </header>
+
+    <nav id="mainNav">
+        <button class="tab-btn active" id="navMembers" onclick="showMembersList()">
+            <i class="fa-solid fa-users"></i> Thành viên nhóm
+        </button>
+        <button class="tab-btn" id="navTasks" onclick="showTasksList()">
+            <i class="fa-solid fa-book-open"></i> Danh sách Bài tập
+        </button>
+    </nav>
+
+    <main>
+        <!-- TRANG 1: DANH SÁCH THÀNH VIÊN -->
+        <section id="membersView" class="view-section active">
+            <div class="grid-container" id="memberGrid"></div>
+        </section>
+
+        <!-- TRANG 2: TRANG CÁ NHÂN CỦA TỪNG THÀNH VIÊN (HIỆN RA TRANG KHÁC, KHÔNG PHẢI BẢNG POPUP) -->
+        <section id="memberProfileView" class="view-section">
+            <button class="btn btn-back" onclick="showMembersList()">
+                <i class="fa-solid fa-arrow-left"></i> Quay lại danh sách thành viên
+            </button>
+            <div id="memberProfileContent" class="profile-page-container"></div>
+        </section>
+
+        <!-- TRANG 3: DANH SÁCH BÀI TẬP DẠNG TỪNG BÀI -->
+        <section id="tasksView" class="view-section">
+            <div class="task-grid" id="exerciseGrid"></div>
+        </section>
+
+        <!-- TRANG 4: CHI TIẾT TỪNG BÀI TẬP -->
+        <section id="taskDetailView" class="view-section">
+            <button class="btn btn-back" onclick="showTasksList()">
+                <i class="fa-solid fa-arrow-left"></i> Quay lại danh sách bài tập
+            </button>
+            <div id="taskDetailContent" class="task-detail-card"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Made with 💖 by Nhóm 4 Tin Học 12 Sinh | Trường THPT Chuyên Bến Tre</p>
+    </footer>
+
+    <script>
+        // =========================================================================
+        // DỮ LIỆU CỐ ĐỊNH TRONG CODE (ĐÃ KHÓA CHỈNH SỬA TRÊN GIAO DIỆN WEB)
+        // Bạn có thể thêm Bài 8, Bài 9, Bài 10... vào danh sách exerciseData dưới đây
+        // =========================================================================
+        const exerciseData = [
+            {
+                title: "Bài 3, 4",
+                subtitle: "Nhấn nút để xem nội dung",
+                docLink: "https://docs.google.com/document/d/12l3FTe1Eg9x21K-DiKGwtxSIyidgC09syAqHxAk-MF0/edit?usp=drivesdk"
+            },
+            {
+                title: "Bài 8",
+                subtitle: "Nhấn nút để xem nội dung",
+                docLink: "https://docs.google.com/document/d/12l3FTe1Eg9x21K-DiKGwtxSIyidgC09syAqHxAk-MF0/edit?usp=drivesdk"
+            },
+            {
+                title: "Bài 9",
+                subtitle: "Nhấn nút để xem nội dung",
+                docLink: "https://docs.google.com/document/d/12l3FTe1Eg9x21K-DiKGwtxSIyidgC09syAqHxAk-MF0/edit?usp=drivesdk"
+            },
+            {
+                title: "Bài 10",
+                subtitle: "Nhấn nút để xem nội dung",
+                docLink: "https://docs.google.com/document/d/12l3FTe1Eg9x21K-DiKGwtxSIyidgC09syAqHxAk-MF0/edit?usp=drivesdk"
+            },
+            {
+                title: "Bài 11",
+                subtitle: "Nhấn nút để xem nội dung",
+                docLink: "https://docs.google.com/document/d/12l3FTe1Eg9x21K-DiKGwtxSIyidgC09syAqHxAk-MF0/edit?usp=drivesdk"
+            },
+            {
+                title: "Bài 12",
+                subtitle: "Nhấn nút để xem nội dung",
+                docLink: "https://docs.google.com/document/d/12l3FTe1Eg9x21K-DiKGwtxSIyidgC09syAqHxAk-MF0/edit?usp=drivesdk"
+            }
+        ];
+
+        const members = [
+            {
+                name: "Lê Nhật Quý",
+                role: "Nhóm Trưởng & Code",
+                className: "Lớp: 12 Sinh",
+                avatar: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6UNs71GhYTAKIlEN0apEq0oNyCHzH_-uWOdoqXex3bOku5MNxHPrDAhvO&s=10",
+                hobby: "Calisthenics, Sinh học",
+                bio: "Nhóm trưởng kiêm người xây dựng website, phụ trách lập trình và kết nối các thành viên trong quá trình thực hiện dự án.",
+                quote: "Cố gắng hết mình mỗi ngày!"
+            },
+            {
+                name: "Huỳnh Khả Hân",
+                role: "Thành viên",
+                className: "Lớp: 12 Sinh",
+                avatar: "https://24hstore.vn/upload_images/images/hinh-nen-con-ran/anh-nen-con-ran-cute-bat-mat.jpg",
+                hobby: "Tìm kiếm tài liệu",
+                bio: "Phụ trách tìm kiếm và chọn lọc tài liệu, hỗ trợ nhóm chuẩn bị nội dung cho các bài tập.",
+                quote: "Học hỏi không ngừng."
+            },
+            {
+                name: "Nguyễn Huỳnh Anh Thư",
+                role: "Thành viên",
+                className: "Lớp: 12 Sinh",
+                avatar: "https://jbagy.me/wp-content/uploads/2025/03/Hinh-anh-avatar-con-vit-vang-cute-5.jpg",
+                hobby: "Thuyết trình",
+                bio: "Yêu thích thuyết trình, đảm nhận việc truyền tải nội dung của nhóm một cách rõ ràng và sinh động.",
+                quote: "Năng lượng tích cực."
+            },
+            {
+                name: "Lê Vũ Hữu Thịnh",
+                role: "Thành viên",
+                className: "Lớp: 12 Sinh",
+                avatar: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ22cSlxOgj5iHem4MFzM7jmHY9g2flGwMvjwSGa2eP8w&s",
+                hobby: "Soạn thảo văn bản",
+                bio: "Phụ trách soạn thảo và trình bày văn bản, chú trọng sự rõ ràng và chỉn chu trong từng chi tiết.",
+                quote: "Chỉn chu từng chi tiết."
+            },
+            {
+                name: "Nguyễn Nhật Đăng",
+                role: "Thành viên",
+                className: "Lớp: 12 Sinh",
+                avatar: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQaJihaHhgJ4RQWH7BTPlTeomJpJPHFDNxuYIU0pU6XJoKKhYNR33-FgrjZ&s=10",
+                hobby: "Đọc sách, Viết lách",
+                bio: "Yêu thích đọc sách và viết lách, góp phần xây dựng nội dung và lan tỏa tinh thần tích cực trong nhóm.",
+                quote: "Luôn vui vẻ, tích cực."
+            }
+        ];
+
+        // --- XỬ LÝ GIAO DIỆN & CHUYỂN TRANG ---
+        function setTheme(themeName) {
+            document.body.setAttribute('data-theme', themeName);
+            localStorage.setItem('preferred_theme', themeName);
+        }
+
+        const savedTheme = localStorage.getItem('preferred_theme');
+        if (savedTheme) setTheme(savedTheme);
+
+        function escapeHTML(value) {
+            return String(value ?? '').replace(/[&<>"']/g, ch => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            }[ch]));
+        }
+
+        function getEmbedUrl(url) {
+            if (!url) return '';
+            if (url.includes('/edit')) {
+                return url.replace(/\/edit.*$/, '/preview');
+            }
+            return url;
+        }
+
+        function switchView(viewId, activeNavId) {
+            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+            document.getElementById(viewId).classList.add('active');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            if (activeNavId) {
+                document.getElementById(activeNavId).classList.add('active');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showMembersList() {
+            switchView('membersView', 'navMembers');
+        }
+
+        function showTasksList() {
+            switchView('tasksView', 'navTasks');
+        }
+
+        // --- HIỂN THỊ DANH SÁCH THÀNH VIÊN ---
+        function renderMembers() {
+            const grid = document.getElementById('memberGrid');
+            grid.innerHTML = members.map((m, index) => `
+                <div class="card">
+                    <img src="${escapeHTML(m.avatar)}" alt="${escapeHTML(m.name)}" onerror="this.onerror=null;this.src='https://api.dicebear.com/7.x/adventurer/svg?seed=member${index}'">
+                    <div class="member-name">${escapeHTML(m.name)}</div>
+                    <div class="member-role-badge">${escapeHTML(m.className || 'Lớp: 12 Sinh')}</div>
+                    <button class="btn" type="button" onclick="openMemberPage(${index})">
+                        <i class="fa-solid fa-user"></i> Xem trang cá nhân
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // --- MỞ TRANG CÁ NHÂN RIÊNG CỦA TỪNG BẠN ---
+        function openMemberPage(index) {
+            const m = members[index];
+            if (!m) return;
+
+            const container = document.getElementById('memberProfileContent');
+            container.innerHTML = `
+                <div class="profile-hero-card">
+                    <img class="profile-hero-avatar" src="${escapeHTML(m.avatar)}" alt="${escapeHTML(m.name)}" onerror="this.onerror=null;this.src='https://api.dicebear.com/7.x/adventurer/svg?seed=member${index}'">
+                    <h2 class="profile-hero-name">${escapeHTML(m.name)}</h2>
+                    <span class="profile-hero-role">${escapeHTML(m.role)} • ${escapeHTML(m.className || 'Lớp: 12 Sinh')}</span>
+                </div>
+
+                <div class="profile-body-card">
+                    <div class="profile-pills">
+                        <span class="profile-pill"><i class="fa-solid fa-house"></i> Trang chủ</span>
+                        <span class="profile-pill"><i class="fa-solid fa-address-card"></i> Về tôi</span>
+                        <span class="profile-pill"><i class="fa-solid fa-music"></i> Sở thích</span>
+                        <span class="profile-pill"><i class="fa-solid fa-quote-left"></i> Slogan</span>
+                    </div>
+
+                    <div class="profile-info-grid">
+                        <div class="profile-info-box">
+                            <h4><i class="fa-solid fa-user-astronaut"></i> Giới thiệu bản thân</h4>
+                            <p>${escapeHTML(m.bio || 'Thành viên năng động của Nhóm 4 Tin học 12 Sinh.')}</p>
+                        </div>
+                        <div class="profile-info-box">
+                            <h4><i class="fa-solid fa-heart"></i> Sở thích</h4>
+                            <p>${escapeHTML(m.hobby || 'Học tập và khám phá Tin học')}</p>
+                        </div>
+                        <div class="profile-info-box">
+                            <h4><i class="fa-solid fa-sparkles"></i> Slogan cá nhân</h4>
+                            <p>"${escapeHTML(m.quote || 'Cố gắng hết mình mỗi ngày!')}"</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            switchView('memberProfileView', 'navMembers');
+        }
+
+        // --- HIỂN THỊ DANH SÁCH BÀI TẬP TỪNG Ô GIỐNG NHÓM 3 ---
+        function renderExercises() {
+            const grid = document.getElementById('exerciseGrid');
+            grid.innerHTML = exerciseData.map((task, index) => `
+                <div class="task-tile">
+                    <div class="task-tile-title">${escapeHTML(task.title)}</div>
+                    <p class="task-tile-sub">${escapeHTML(task.subtitle || 'Nhấn nút để xem nội dung')}</p>
+                    <button class="btn task-tile-btn" type="button" onclick="openTaskPage(${index})">
+                        Xem ${escapeHTML(task.title)}
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // --- MỞ TRANG XEM NỘI DUNG TỪNG BÀI TẬP ---
+        function openTaskPage(index) {
+            const task = exerciseData[index];
+            if (!task) return;
+
+            const embedUrl = escapeHTML(getEmbedUrl(task.docLink));
+            const safeDocLink = escapeHTML(task.docLink);
+
+            const detailContainer = document.getElementById('taskDetailContent');
+            detailContainer.innerHTML = `
+                <div class="task-detail-header">
+                    <h2><i class="fa-solid fa-book-open"></i> ${escapeHTML(task.title)}</h2>
+                    <a href="${safeDocLink}" target="_blank" rel="noopener noreferrer" class="btn">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Mở toàn màn hình trên Google Docs
+                    </a>
+                </div>
+                <p style="opacity: 0.85;">Nội dung bài làm của Nhóm 4 Tin học 12 Sinh:</p>
+                <div class="doc-iframe-container">
+                    <iframe src="${embedUrl}" loading="lazy"></iframe>
+                </div>
+            `;
+
+            switchView('taskDetailView', 'navTasks');
+        }
+
+        renderMembers();
+        renderExercises();
+    </script>
+</body>
+</html>
+
