@@ -158,6 +158,7 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
+        /* Lưới thành viên */
         .grid-container {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -226,6 +227,7 @@
             filter: brightness(1.05);
         }
 
+        /* Lưới bài tập từng bài */
         .task-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -265,6 +267,7 @@
             max-width: 170px;
         }
 
+        /* Chi tiết bài tập */
         .btn-back {
             background: var(--card-bg);
             color: var(--text-color);
@@ -280,7 +283,7 @@
 
         .task-detail-card {
             background: var(--card-bg);
-            padding: 28px 24px;
+            padding: 26px;
             border-radius: 26px;
             box-shadow: var(--shadow);
             border: 2px solid var(--accent);
@@ -292,60 +295,12 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 12px;
-            margin-bottom: 18px;
-            padding-bottom: 14px;
-            border-bottom: 2px dashed var(--accent);
+            margin-bottom: 14px;
         }
 
         .task-detail-header h2 {
             color: var(--primary);
             font-size: 1.5rem;
-        }
-
-        .extracted-task-content {
-            background: var(--bg-color);
-            border: 1.5px solid var(--accent);
-            border-radius: 20px;
-            padding: 24px;
-            line-height: 1.75;
-            font-size: 1rem;
-            overflow-x: auto;
-        }
-
-        .extracted-task-content p {
-            margin-bottom: 10px;
-        }
-
-        .extracted-task-content ul,
-        .extracted-task-content ol {
-            margin: 8px 0 14px 24px;
-        }
-
-        .extracted-task-content li {
-            margin-bottom: 6px;
-        }
-
-        .extracted-task-content table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 14px 0;
-            background: #fff;
-            border-radius: 12px;
-            overflow: hidden;
-        }
-
-        .extracted-task-content th,
-        .extracted-task-content td {
-            border: 1px solid var(--accent);
-            padding: 10px 12px;
-            text-align: left;
-        }
-
-        .extracted-task-content img {
-            max-width: 100%;
-            height: auto;
-            border-radius: 12px;
-            margin: 10px 0;
         }
 
         .doc-iframe-container {
@@ -358,7 +313,7 @@
 
         .doc-iframe-container iframe {
             width: 100%;
-            height: 620px;
+            height: 650px;
             border: none;
             display: block;
         }
@@ -370,7 +325,7 @@
             opacity: 0.75;
         }
 
-        /* Trang cá nhân độc lập */
+        /* ================= TRANG CÁ NHÂN ĐỘC LẬP ================= */
         #standaloneProfilePage {
             display: none;
             min-height: 100vh;
@@ -527,6 +482,7 @@
             .task-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
             .sp-name { font-size: 1.65rem; }
             .sp-pill { padding: 8px 14px; font-size: 0.88rem; }
+            .doc-iframe-container iframe { height: 500px; }
         }
     </style>
 </head>
@@ -585,18 +541,54 @@
 
     <script>
         // =========================================================================
-        // LINK GOOGLE DOCS ĐÃ XUẤT BẢN CỦA NHÓM 4 (TỰ TÁCH TỪNG BÀI)
+        // DANH SÁCH BÀI TẬP (MỖI BÀI 1 LINK GOOGLE DOCS RIÊNG)
         // =========================================================================
-        const PUBLISHED_DOC_URL = "https://docs.google.com/document/d/e/2PACX-1vQ-Xluq5kwK5YRRDLAJLboynJU1fcXZFsEcAOf7DAS3uEJ2BaaMplFniHlDRyUHhyk2hf5EYN2rQG1n/pub";
-        const FALLBACK_DOC_LINK = "https://docs.google.com/document/d/12l3FTe1Eg9x21K-DiKGwtxSIyidgC09syAqHxAk-MF0/edit?usp=drivesdk";
-
         const exerciseData = [
-            { title: "Bài 3, 4", subtitle: "Nhấn nút để xem nội dung" },
-            { title: "Bài 8", subtitle: "Nhấn nút để xem nội dung" },
-            { title: "Bài 9", subtitle: "Nhấn nút để xem nội dung" },
-            { title: "Bài 10", subtitle: "Nhấn nút để xem nội dung" },
-            { title: "Bài 11", subtitle: "Nhấn nút để xem nội dung" },
-            { title: "Bài 12", subtitle: "Nhấn nút để xem nội dung" }
+            {
+                title: "Bài 1",
+                subtitle: "Nhấn nút để xem nội dung",
+                docLink: "https://docs.google.com/document/d/e/2PACX-1vTGZHrLBQIcibuVt3d7lOmsIIyRdcrETt8YzDPmuiBDlN6z2x-dGBAQMzCMROGxHK09rwWBafRaCQTy/pub"
+            },
+            {
+                title: "Bài 3",
+                subtitle: "Nhấn nút để xem nội dung",
+                docLink: "https://docs.google.com/document/d/e/2PACX-1vTuDGypUjfx34uQJ0giFxuxIjGbUgtQlUnUFAlL4hDZOAsvHCyh00Uj0qf3q14zIGDq9ji9ZXWYwhJp/pub"
+            },
+            {
+                title: "Bài 4",
+                subtitle: "Nhấn nút để xem nội dung",
+                docLink: "https://docs.google.com/document/d/e/2PACX-1vQGnG0uStETEofcjWivNJSwb0u2LKiFAnXJ0vKOn5UqTbKJdQo90hL-wNAX4I_amL87zYoRUXgMHbNa/pub"
+            },
+            {
+                title: "Bài 5",
+                subtitle: "Nhấn nút để xem nội dung",
+                docLink: "https://docs.google.com/document/d/e/2PACX-1vRJAN4a9M2vfJXDsukx20lR1FUIyMMv9pte053LDS_-jet88NqEo-d8DkvxIrBTItcI9lmJG5gk4DDY/pub"
+            },
+            {
+                title: "Bài 7",
+                subtitle: "Nhấn nút để xem nội dung",
+                docLink: "https://docs.google.com/document/d/e/2PACX-1vRe1OO4xrCkyfg5DXFD1Ix9MFMC0wKJ7oNWDVtZMx0ab63gtiEXS246zTK5TsX5JFWQUlIOx2SdwrtK/pub"
+            },
+            {
+                title: "Bài 8",
+                subtitle: "Nhấn nút để xem nội dung",
+                docLink: "https://docs.google.com/document/d/e/2PACX-1vTcgzOWi8aOqifEmOPNcdn9x4HFiNIJaNcPHu-QaF7_Eq2BVrTEjEYEHngv1iYBOSFAnqYrcrpYrt1t/pub"
+            },
+            {
+                title: "Bài 9",
+                subtitle: "Nhấn nút để xem nội dung",
+                docLink: "https://docs.google.com/document/d/e/2PACX-1vQWRIFhXClrmcO-tEDOaD0PSidS9ES7UwVGm2jVxt174K9MhGMyZB9ZeIK8E25aUC6wS0qRE006tsFD/pub"
+            },
+            {
+                title: "Bài 10",
+                subtitle: "Nhấn nút để xem nội dung",
+                docLink: "https://docs.google.com/document/d/e/2PACX-1vRCC9zzyJ_rLKoYRiByn-wNjVzQOsGhtvW40C3c90GtSwtNnnddr03Aj1kqhBeAZE1VYlCzFtUURJDZ/pub"
+            },
+            {
+                title: "Bài 11",
+                subtitle: "Nhấn nút để xem nội dung",
+                docLink: "https://docs.google.com/document/d/e/2PACX-1vQWAOtg653zzj5wkvpCI7I4fRn3TCUFnsXEcaD3jor6mjEJtFDipjnXz7_guaxCEGRUivML5yNa3kIP/pub"
+            }
         ];
 
         const members = [
@@ -684,6 +676,17 @@
 
         const savedTheme = localStorage.getItem('preferred_theme');
         if (savedTheme) setTheme(savedTheme);
+
+        function getEmbedUrl(url) {
+            if (!url) return '';
+            if (url.includes('/pub')) {
+                return url.includes('?') ? `${url}&embedded=true` : `${url}?embedded=true`;
+            }
+            if (url.includes('/edit')) {
+                return url.replace(/\/edit.*$/, '/preview');
+            }
+            return url;
+        }
 
         function showGroupPortal() {
             document.getElementById('standaloneProfilePage').style.display = 'none';
@@ -849,130 +852,28 @@
             `).join('');
         }
 
-        let cachedDocBlocks = null;
-
-        function normalizeHeading(text) {
-            return String(text || '')
-                .toLowerCase()
-                .replace(/\s+/g, ' ')
-                .replace(/[:.\-–—]+$/g, '')
-                .trim();
-        }
-
-        function buildHeadingVariants(title) {
-            const base = normalizeHeading(title);
-            const variants = new Set([base]);
-            variants.add(base.replace(/,\s*/g, ','));
-            variants.add(base.replace(/,\s*/g, ' '));
-            return Array.from(variants);
-        }
-
-        async function loadPublishedDocBlocks() {
-            if (cachedDocBlocks) return cachedDocBlocks;
-
-            const fetchUrl = PUBLISHED_DOC_URL.includes('?')
-                ? `${PUBLISHED_DOC_URL}&t=${Date.now()}`
-                : `${PUBLISHED_DOC_URL}?t=${Date.now()}`;
-
-            const response = await fetch(fetchUrl);
-            if (!response.ok) {
-                throw new Error("Không tải được tài liệu đã xuất bản");
-            }
-
-            const htmlText = await response.text();
-            const parser = new DOMParser();
-            const doc = parser.parseFromString(htmlText, 'text/html');
-            const root = doc.querySelector('#contents') || doc.body;
-
-            root.querySelectorAll('style, script').forEach(el => el.remove());
-
-            const blocks = Array.from(root.children).filter(el => {
-                const txt = (el.textContent || '').trim();
-                const hasMedia = el.querySelector('table, img, ul, ol');
-                return txt.length > 0 || hasMedia;
-            });
-
-            cachedDocBlocks = blocks;
-            return blocks;
-        }
-
-        function extractSectionHtml(blocks, targetTitle) {
-            const allKnownVariants = exerciseData.flatMap(item => buildHeadingVariants(item.title));
-            const currentVariants = buildHeadingVariants(targetTitle);
-
-            let startIndex = -1;
-            for (let i = 0; i < blocks.length; i++) {
-                const lineNorm = normalizeHeading(blocks[i].textContent);
-                if (currentVariants.some(v => lineNorm === v || lineNorm.startsWith(v + ":") || lineNorm.startsWith(v + " "))) {
-                    startIndex = i;
-                    break;
-                }
-            }
-
-            if (startIndex === -1) return null;
-
-            let endIndex = blocks.length;
-            for (let j = startIndex + 1; j < blocks.length; j++) {
-                const nextNorm = normalizeHeading(blocks[j].textContent);
-                const isAnotherTaskHeading = allKnownVariants.some(v => {
-                    if (currentVariants.includes(v)) return false;
-                    return nextNorm === v || nextNorm.startsWith(v + ":") || /^bài\s+\d+/.test(nextNorm);
-                });
-                if (isAnotherTaskHeading) {
-                    endIndex = j;
-                    break;
-                }
-            }
-
-            return blocks.slice(startIndex, endIndex).map(el => el.outerHTML).join('');
-        }
-
-        async function openTaskPage(index) {
+        function openTaskPage(index) {
             const task = exerciseData[index];
             if (!task) return;
 
-            const safeTitle = escapeHTML(task.title);
-            const docRefLink = escapeHTML(PUBLISHED_DOC_URL || FALLBACK_DOC_LINK);
+            const embedUrl = escapeHTML(getEmbedUrl(task.docLink));
+            const safeDocLink = escapeHTML(task.docLink);
 
             const detailContainer = document.getElementById('taskDetailContent');
             detailContainer.innerHTML = `
                 <div class="task-detail-header">
-                    <h2><i class="fa-solid fa-book-open"></i> ${safeTitle}</h2>
-                    <a href="${docRefLink}" target="_blank" rel="noopener noreferrer" class="btn">
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Mở bản xuất bản đầy đủ
+                    <h2><i class="fa-solid fa-book-open"></i> ${escapeHTML(task.title)}</h2>
+                    <a href="${safeDocLink}" target="_blank" rel="noopener noreferrer" class="btn">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Mở toàn màn hình trên Google Docs
                     </a>
                 </div>
-                <div id="taskExtractedBody" class="extracted-task-content">
-                    <p><i class="fa-solid fa-spinner fa-spin"></i> Đang trích xuất nội dung <strong>${safeTitle}</strong> từ tài liệu của nhóm...</p>
+                <p style="opacity: 0.85;">Nội dung bài làm của Nhóm 4 Tin học 12 Sinh:</p>
+                <div class="doc-iframe-container">
+                    <iframe src="${embedUrl}" loading="lazy"></iframe>
                 </div>
             `;
 
             switchGroupView('taskDetailView', 'navTasks');
-
-            const bodyBox = document.getElementById('taskExtractedBody');
-
-            try {
-                const blocks = await loadPublishedDocBlocks();
-                const sectionHtml = extractSectionHtml(blocks, task.title);
-
-                if (sectionHtml) {
-                    bodyBox.innerHTML = sectionHtml;
-                } else {
-                    bodyBox.innerHTML = `
-                        <p style="margin-bottom: 12px;">Chưa tìm thấy tiêu đề khớp chính xác với <strong>${safeTitle}</strong> trong tài liệu đã xuất bản. Hãy kiểm tra lại dòng tiêu đề <strong>${safeTitle}</strong> trong Google Docs hoặc xem toàn bộ bản xuất bản bên dưới:</p>
-                        <div class="doc-iframe-container">
-                            <iframe src="${escapeHTML(PUBLISHED_DOC_URL.replace(/\/pub.*$/, '/pub?embedded=true'))}" loading="lazy"></iframe>
-                        </div>
-                    `;
-                }
-            } catch (err) {
-                bodyBox.innerHTML = `
-                    <p style="margin-bottom: 12px;">Không thể tự động tách nội dung do giới hạn kết nối/CORS của trình duyệt, hiển thị bản xuất bản đầy đủ bên dưới:</p>
-                    <div class="doc-iframe-container">
-                        <iframe src="${escapeHTML(PUBLISHED_DOC_URL.replace(/\/pub.*$/, '/pub?embedded=true'))}" loading="lazy"></iframe>
-                    </div>
-                `;
-            }
         }
 
         renderMembers();
