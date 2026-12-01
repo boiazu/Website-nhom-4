@@ -23,6 +23,7 @@
             --secondary: #86efac;
             --accent: #bbf7d0;
             --text-color: #166534;
+            --shadow: 0 8px 20px rgba(74, 222, 128, 0.15);
         }
 
         [data-theme="lavender"] {
@@ -31,6 +32,7 @@
             --secondary: #e879f9;
             --accent: #f3e8ff;
             --text-color: #581c87;
+            --shadow: 0 8px 20px rgba(192, 132, 252, 0.15);
         }
 
         * {
@@ -99,6 +101,10 @@
             transition: transform 0.2s;
         }
 
+        .theme-btn:hover {
+            transform: scale(1.15);
+        }
+
         nav {
             display: flex;
             justify-content: center;
@@ -110,9 +116,10 @@
         .tab-btn {
             background: var(--card-bg);
             border: 2px solid var(--secondary);
-            padding: 10px 20px;
+            padding: 10px 22px;
             border-radius: 20px;
-            font-weight: 600;
+            font-weight: 700;
+            font-size: 0.98rem;
             color: var(--text-color);
             cursor: pointer;
             transition: all 0.3s ease;
@@ -128,17 +135,17 @@
 
         main {
             flex: 1;
-            max-width: 1000px;
-            width: 90%;
+            max-width: 1050px;
+            width: 92%;
             margin: 0 auto 40px auto;
         }
 
-        .tab-content {
+        .view-section {
             display: none;
-            animation: fadeIn 0.4s ease;
+            animation: fadeIn 0.35s ease;
         }
 
-        .tab-content.active {
+        .view-section.active {
             display: block;
         }
 
@@ -147,16 +154,17 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
+        /* --- LƯỚI THÀNH VIÊN --- */
         .grid-container {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
         }
 
         .card {
             background: var(--card-bg);
             border-radius: 24px;
-            padding: 26px 20px;
+            padding: 28px 20px;
             text-align: center;
             box-shadow: var(--shadow);
             border: 2px solid var(--accent);
@@ -164,337 +172,35 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 11px;
-            min-height: 205px;
+            gap: 12px;
             transition: transform .2s ease, box-shadow .2s ease;
         }
 
         .card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 26px rgba(255, 133, 161, 0.2);
+            transform: translateY(-4px);
         }
 
-        .avatar-trigger {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0;
-            margin: 0;
-            background: transparent;
-            border: 0;
-            border-radius: 50%;
-            cursor: pointer;
-            transition: transform .2s ease;
-        }
-
-        .avatar-trigger:hover { transform: scale(1.06); }
-
-        .card .avatar-trigger img {
-            display: block;
+        .card img {
             width: 112px;
             height: 112px;
             object-fit: cover;
             border-radius: 50%;
             border: 4px solid var(--secondary);
-            box-shadow: 0 3px 10px rgba(0,0,0,.07);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
         }
 
-        .member-name-trigger {
-            border: 0;
-            padding: 2px 5px;
-            background: transparent;
-            color: var(--text-color);
-            font-size: 1.18rem;
-            line-height: 1.35;
+        .member-name {
+            font-size: 1.2rem;
             font-weight: 700;
-            cursor: pointer;
-            border-radius: 8px;
-        }
-
-        .member-name-trigger:hover { color: var(--primary); }
-
-        .profile-view-btn {
-            margin-top: 5px;
-            width: min(100%, 220px);
-            border-radius: 14px;
-            padding: 10px 16px;
-            font-size: .95rem;
-            background: var(--primary);
-            color: #fff;
-            transition: transform .18s ease, filter .18s ease;
-        }
-        .profile-view-btn:hover { transform: translateY(-2px); filter: brightness(1.04); }
-        .avatar-trigger:focus-visible,
-        .member-name-trigger:focus-visible,
-        .mini-btn:focus-visible,
-        .bio-close:focus-visible {
-            outline: 3px solid var(--primary);
-            outline-offset: 3px;
-        }
-
-        .bio-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            z-index: 1000;
-            align-items: center;
-            justify-content: center;
-            padding: 18px;
-            background: rgba(45, 35, 40, .52);
-            backdrop-filter: blur(4px);
-        }
-
-        .bio-overlay.open {
-            display: flex;
-            animation: fadeIn .2s ease;
-        }
-
-        .bio-card {
-            position: relative;
-            width: min(560px, 100%);
-            max-height: 90vh;
-            overflow-y: auto;
-            padding: 26px 24px 22px;
-            text-align: center;
-            background: var(--card-bg);
             color: var(--text-color);
-            border: 2px solid var(--accent);
-            border-radius: 25px;
-            box-shadow: 0 18px 55px rgba(0,0,0,.22);
         }
 
-        .bio-close {
-            position: absolute;
-            top: 12px;
-            right: 14px;
-            width: 36px;
-            height: 36px;
-            border: 0;
-            border-radius: 50%;
-            background: var(--accent);
-            color: var(--text-color);
-            font-size: 1.35rem;
-            cursor: pointer;
-        }
-
-        .bio-avatar {
-            display: block;
-            width: 108px;
-            height: 108px;
-            object-fit: cover;
-            border-radius: 50%;
-            border: 5px solid var(--secondary);
-            margin: 5px auto 12px;
-        }
-
-        .bio-card h2 {
-            color: var(--primary);
-            font-size: 1.45rem;
-            margin-bottom: 5px;
-        }
-
-        .bio-role {
-            display: inline-block;
+        .member-role-badge {
+            font-size: 0.88rem;
+            font-weight: 600;
             padding: 4px 12px;
             border-radius: 12px;
             background: var(--accent);
-            font-size: .86rem;
-            font-weight: 700;
-            margin-bottom: 15px;
-        }
-
-        .profile-editor {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            margin: 4px 0 18px;
-            text-align: left;
-        }
-
-        .profile-section-editor {
-            background: var(--bg-color);
-            border: 1px solid var(--accent);
-            border-radius: 15px;
-            padding: 12px;
-        }
-
-        .profile-section-top {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-            margin-bottom: 8px;
-        }
-
-        .profile-section-top input,
-        .profile-section-editor textarea {
-            width: 100%;
-            padding: 9px 11px;
-            border: 1.5px solid var(--accent);
-            border-radius: 10px;
-            outline: none;
-            background: var(--card-bg);
-            color: var(--text-color);
-            font-size: .94rem;
-        }
-
-        .profile-section-top input { font-weight: 700; }
-        .profile-section-editor textarea { resize: vertical; min-height: 76px; line-height: 1.5; }
-        .profile-section-top input:focus,
-        .profile-section-editor textarea:focus { border-color: var(--primary); }
-
-        .remove-section-btn {
-            flex: 0 0 auto;
-            width: 34px;
-            height: 34px;
-            border: 0;
-            border-radius: 10px;
-            background: #ffe4e6;
-            color: #be123c;
-            cursor: pointer;
-            font-size: 1rem;
-        }
-
-        .bio-actions {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 9px;
-            padding-top: 2px;
-        }
-
-        .mini-btn {
-            border: 1px solid var(--secondary);
-            background: var(--bg-color);
-            color: var(--text-color);
-            padding: 9px 13px;
-            border-radius: 11px;
-            font-size: .86rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: .2s ease;
-        }
-
-        .mini-btn:hover {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
-            transform: translateY(-1px);
-        }
-
-        .bio-hint {
-            display: block;
-            margin-top: 12px;
-            opacity: .68;
-            font-size: .8rem;
-            line-height: 1.45;
-        }
-
-        .sr-only {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            padding: 0;
-            margin: -1px;
-            overflow: hidden;
-            clip: rect(0, 0, 0, 0);
-            white-space: nowrap;
-            border: 0;
-        }
-
-        @media (max-width: 520px) {
-            .bio-card { padding: 24px 15px 18px; }
-            .card { min-height: 185px; padding: 20px 14px; }
-            .card .avatar-trigger img { width: 96px; height: 96px; }
-            .member-name-trigger { font-size: 1.05rem; }
-            .mini-btn { font-size: .8rem; padding: 8px 10px; }
-        }
-
-        .task-list-title { display:flex; align-items:center; gap:10px; font-size:1.12rem; color:var(--text-color); }
-        .task-details { margin-top:14px; padding-top:14px; border-top:1px solid var(--accent); }
-        .task-list-item .task-header { margin-bottom:0; }
-
-        .task-card {
-            background: var(--card-bg);
-            padding: 25px;
-            border-radius: 24px;
-            box-shadow: var(--shadow);
-            border: 2px solid var(--accent);
-            margin-bottom: 25px;
-        }
-
-        .task-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 15px;
-        }
-
-        .task-title-link {
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: var(--primary);
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: var(--accent);
-            padding: 6px 16px;
-            border-radius: 14px;
-        }
-
-        .doc-preview-btn {
-            background: var(--secondary);
-            color: var(--text-color);
-            border: none;
-            padding: 8px 16px;
-            border-radius: 12px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .doc-iframe-container {
-            margin-top: 15px;
-            display: block;
-            border-radius: 16px;
-            overflow: hidden;
-            border: 2px solid var(--accent);
-        }
-
-        .doc-iframe-container iframe {
-            width: 100%;
-            height: 550px;
-            border: none;
-        }
-
-        .form-container {
-            background: var(--card-bg);
-            padding: 25px;
-            border-radius: 24px;
-            box-shadow: var(--shadow);
-            border: 2px solid var(--accent);
-            margin-bottom: 25px;
-        }
-
-        .form-group {
-            margin-bottom: 18px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 6px;
-            font-weight: 600;
-        }
-
-        .form-group input, .form-group textarea {
-            width: 100%;
-            padding: 10px 14px;
-            border: 2px solid var(--accent);
-            border-radius: 12px;
-            outline: none;
-            font-size: 0.95rem;
-            background: var(--bg-color);
             color: var(--text-color);
         }
 
@@ -502,656 +208,182 @@
             background: var(--primary);
             color: white;
             border: none;
-            padding: 10px 22px;
+            padding: 10px 20px;
             border-radius: 14px;
-            font-weight: bold;
+            font-weight: 700;
+            font-size: 0.95rem;
             cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: transform 0.18s ease, filter 0.18s ease;
         }
 
-        .btn-danger { background: #f87171; }
-        
-        footer {
+        .btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+        }
+
+        .btn-back {
+            background: var(--card-bg);
+            color: var(--text-color);
+            border: 2px solid var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        .btn-back:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* --- TRANG CÁ NHÂN RIÊNG BIỆT (KHÔNG PHẢI MODAL/BẢNG POPUP) --- */
+        .profile-page-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .profile-hero-card {
+            background: var(--card-bg);
+            border-radius: 28px;
+            padding: 36px 24px;
             text-align: center;
-            padding: 20px;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--accent);
+        }
+
+        .profile-hero-avatar {
+            width: 135px;
+            height: 135px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid var(--primary);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+            margin-bottom: 14px;
+        }
+
+        .profile-hero-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .profile-hero-role {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            background: var(--accent);
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .profile-body-card {
+            background: var(--card-bg);
+            border-radius: 28px;
+            padding: 28px;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--accent);
+        }
+
+        .profile-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 22px;
+            justify-content: center;
+        }
+
+        .profile-pill {
+            background: var(--primary);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 14px;
+            font-weight: 700;
             font-size: 0.9rem;
-            opacity: 0.7;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
-    </style>
-</head>
-<body data-theme="pink">
 
-    <header>
-        <div class="theme-selector">
-            <div class="theme-btn" style="background: #ff85a1;" onclick="setTheme('pink')"></div>
-            <div class="theme-btn" style="background: #4ade80;" onclick="setTheme('mint')"></div>
-            <div class="theme-btn" style="background: #c084fc;" onclick="setTheme('lavender')"></div>
-        </div>
-        <h1>✨ Nhóm 4 Tin Học 12 Sinh ✨</h1>
-        <p class="subtitle">Chúng em yêu tin học :333</p>
+        .profile-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+
+        .profile-info-box {
+            background: var(--bg-color);
+            border: 1.5px solid var(--accent);
+            border-radius: 18px;
+            padding: 18px 20px;
+        }
+
+        .profile-info-box h4 {
+            color: var(--primary);
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .profile-info-box p {
+            line-height: 1.6;
+            font-size: 0.96rem;
+        }
+
+        /* --- LƯỚI BÀI TẬP TỪNG BÀI GIỐNG NHÓM 3 --- */
+        .task-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .task-tile {
+            background: var(--card-bg);
+            border-radius: 22px;
+            padding: 26px 18px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--accent);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .task-tile:hover {
+            transform: translateY(-4px);
+        }
+
         
-        <div class="github-box">
-            Link github:<br>
-            <a href="https://github.com/boiazu/Website-nhom-4" target="_blank">
-                https://github.com/boiazu/Website-nhom-4
-            </a>
-        </div>
-    </header>
-
-    <nav>
-        <button class="tab-btn active" onclick="switchTab(event, 'members')"><i class="fa-solid fa-users"></i> Thành viên nhóm</button>
-        <button class="tab-btn" onclick="switchTab(event, 'tasks')"><i class="fa-solid fa-book-open"></i> Danh sách Bài tập</button>
-        <button class="tab-btn" onclick="switchTab(event, 'admin')"><i class="fa-solid fa-pen-to-square"></i> Quản lý & Cập nhật</button>
-    </nav>
-
-    <main>
-        <div id="members" class="tab-content active">
-            <div class="grid-container" id="memberGrid"></div>
-        </div>
-
-        <div id="tasks" class="tab-content">
-            <div id="exerciseList"></div>
-        </div>
-
-        <div id="admin" class="tab-content">
-            <div class="form-container">
-                <h3 id="taskFormTitle" style="margin-bottom: 15px; color: var(--primary);">📝 Thêm / Sửa Bài Tập</h3>
-                <input type="hidden" id="taskEditIndex" value="-1">
-                <div class="form-group">
-                    <label>Phần đầu tên bài (không bắt buộc):</label>
-                    <input type="text" id="taskCodeInput" placeholder="Ví dụ: Bài 10 (có thể để trống)">
-                </div>
-                <div class="form-group">
-                    <label>Tên bài tập:</label>
-                    <input type="text" id="taskTitleInput" placeholder="Tên bài tập, ví dụ: Bài tập nhóm">
-                </div>
-                <div class="form-group">
-                    <label>Link Google Docs:</label>
-                    <input type="text" id="taskDocLinkInput" placeholder="Link Google Docs...">
-                </div>
-                <div class="form-group">
-                    <label>Mô tả ngắn:</label>
-                    <textarea id="taskDescInput" rows="2" placeholder="Ghi chú..."></textarea>
-                </div>
-                <button class="btn" onclick="saveTask()">Lưu bài tập</button>
-                <button class="btn btn-danger" id="cancelTaskBtn" style="display:none;" onclick="resetTaskForm()">Hủy</button>
-            </div>
-
-            <div class="form-container">
-                <h3 style="margin-bottom: 15px; color: var(--primary);">📋 Danh sách bài tập đã tạo</h3>
-                <div id="adminTaskList" style="display: flex; flex-direction: column; gap: 10px;"></div>
-            </div>
-
-            <div class="form-container" style="margin-top: 30px;">
-                <h3 id="formTitle" style="margin-bottom: 15px; color: var(--primary);">➕ Thêm / Chỉnh sửa Thành Viên</h3>
-                <input type="hidden" id="editIndex" value="-1">
-                <div class="form-group">
-                    <label>Họ và tên:</label>
-                    <input type="text" id="nameInput" placeholder="Họ tên...">
-                </div>
-                <div class="form-group">
-                    <label>Vai trò:</label>
-                    <input type="text" id="roleInput" placeholder="Vai trò...">
-                </div>
-                <div class="form-group">
-                    <label>Link Avatar URL:</label>
-                    <input type="text" id="avatarInput" placeholder="Link ảnh...">
-                </div>
-                <div class="form-group">
-                    <label>Sở thích:</label>
-                    <input type="text" id="hobbyInput" placeholder="Sở thích...">
-                </div>
-                <div class="form-group">
-                    <label>Bio giới thiệu ngắn:</label>
-                    <textarea id="bioInput" rows="3" placeholder="Giới thiệu ngắn về thành viên..."></textarea>
-                </div>
-                <div class="form-group">
-                    <label>Slogan cá nhân:</label>
-                    <textarea id="quoteInput" rows="2" placeholder="Slogan..."></textarea>
-                </div>
-                <button class="btn" onclick="saveMember()">Lưu thành viên</button>
-                <button class="btn btn-danger" id="cancelBtn" style="display:none;" onclick="resetForm()">Hủy</button>
-            </div>
-
-            <div class="form-container">
-                <h3 style="margin-bottom: 15px; color: var(--primary);">📋 Danh sách quản lý thành viên</h3>
-                <div id="manageList" style="display: flex; flex-direction: column; gap: 10px;"></div>
-            </div>
-        </div>
-    </main>
-
-    <div id="bioModal" class="bio-overlay" role="dialog" aria-modal="true" aria-labelledby="bioName" onclick="handleBioOverlayClick(event)">
-        <div class="bio-card">
-            <button class="bio-close" type="button" aria-label="Đóng hồ sơ" title="Đóng" onclick="closeBio()">&times;</button>
-            <img id="bioAvatar" class="bio-avatar" src="" alt="Ảnh đại diện thành viên">
-            <h2 id="bioName"></h2>
-            <span id="bioRole" class="bio-role"></span>
-
-            <div id="profileEditor" class="profile-editor"></div>
-
-            <div class="bio-actions">
-                <button class="mini-btn" type="button" onclick="document.getElementById('bioAvatarFile').click()">
-                    <i class="fa-solid fa-camera"></i> Đổi avatar
-                </button>
-                <button class="mini-btn" type="button" onclick="addProfileSection()">
-                    <i class="fa-solid fa-plus"></i> Thêm mục
-                </button>
-                <button class="btn" type="button" onclick="saveBioProfile()">
-                    <i class="fa-solid fa-floppy-disk"></i> Lưu hồ sơ
-                </button>
-            </div>
-            <input id="bioAvatarFile" class="sr-only" type="file" accept="image/*" onchange="updateBioAvatar(event)">
-            <small class="bio-hint">Bạn có thể tự đổi tên từng mục, viết nội dung, thêm mục mới hoặc xóa mục không cần thiết.</small>
-        </div>
-    </div>
-
-    <footer>
-        <p>Made with 💖 by Nhóm 4 Tin Học 12 Sinh | Trường THPT Chuyên Bến Tre</p>
-    </footer>
-
-    <script>
-        // BÀI TẬP VÀ THÀNH VIÊN ĐƯỢC LƯU TRỰC TIẾP TRONG CODE NGUỒN GỐC
-        // Đảm bảo 100% mọi thiết bị truy cập link đều lấy chung 1 nguồn dữ liệu này!
-        let defaultTasks = [
-            {
-                code: "",
-                title: "Bài tập nhóm",
-                docLink: "https://docs.google.com/document/d/12l3FTe1Eg9x21K-DiKGwtxSIyidgC09syAqHxAk-MF0/edit?usp=drivesdk",
-                desc: "Danh sách bài tập do nhóm 4 làm"
-            }
-        ];
-
-        let defaultMembers = [
-            { name: "Lê Nhật Quý", role: "Nhóm Trưởng & Code", avatar: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6UNs71GhYTAKIlEN0apEq0oNyCHzH_-uWOdoqXex3bOku5MNxHPrDAhvO&s=10", hobby: "Calisthenics, Sinh học", bio: "Nhóm trưởng kiêm người xây dựng website, phụ trách lập trình và kết nối các thành viên trong quá trình thực hiện dự án.", quote: "Cố gắng hết mình mỗi ngày!" },
-            { name: "Huỳnh Khả Hân", role: "Thành viên", avatar: "https://24hstore.vn/upload_images/images/hinh-nen-con-ran/anh-nen-con-ran-cute-bat-mat.jpg", hobby: "Tìm kiếm tài liệu", bio: "Phụ trách tìm kiếm và chọn lọc tài liệu, hỗ trợ nhóm chuẩn bị nội dung cho các bài tập.", quote: "Học hỏi không ngừng." },
-            { name: "Nguyễn Huỳnh Anh Thư", role: "Thành viên", avatar: "https://jbagy.me/wp-content/uploads/2025/03/Hinh-anh-avatar-con-vit-vang-cute-5.jpg", hobby: "Thuyết trình", bio: "Yêu thích thuyết trình, đảm nhận việc truyền tải nội dung của nhóm một cách rõ ràng và sinh động.", quote: "Năng lượng tích cực." },
-            { name: "Lê Vũ Hữu Thịnh", role: "Thành viên", avatar: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ22cSlxOgj5iHem4MFzM7jmHY9g2flGwMvjwSGa2eP8w&s", hobby: "Soạn thảo văn bản", bio: "Phụ trách soạn thảo và trình bày văn bản, chú trọng sự rõ ràng và chỉn chu trong từng chi tiết.", quote: "Chỉn chu từng chi tiết." },
-            { name: "Nguyễn Nhật Đăng", role: "Thành viên", avatar: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQaJihaHhgJ4RQWH7BTPlTeomJpJPHFDNxuYIU0pU6XJoKKhYNR33-FgrjZ&s=10", hobby: "Đọc sách, Viết lách", bio: "Yêu thích đọc sách và viết lách, góp phần xây dựng nội dung và lan tỏa tinh thần tích cực trong nhóm.", quote: "Luôn vui vẻ, tích cực." },
-        ];
-
-        // Nạp dữ liệu đã chỉnh sửa ở trình duyệt; chỉ dùng dữ liệu mặc định trong lần truy cập đầu.
-        function loadStoredData(key, fallback) {
-            try {
-                const saved = localStorage.getItem(key);
-                if (!saved) return fallback;
-                const parsed = JSON.parse(saved);
-                return Array.isArray(parsed) ? parsed : fallback;
-            } catch (error) {
-                console.warn(`Không thể đọc dữ liệu ${key}:`, error);
-                return fallback;
-            }
+        .task-tile-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
         }
 
-        let exerciseData = loadStoredData('group_tasks', defaultTasks).map(task => {
-            // Chuyển dữ liệu Bài 9 cũ sang tên hiển thị mới mà vẫn giữ nguyên link tài liệu.
-            if (task.code === 'Bài 9' || task.title === 'Tạo danh sách, bảng - Kết nối tri thức') {
-                return { ...task, code: '', title: 'Bài tập nhóm', desc: 'Danh sách bài tập do nhóm 4 làm' };
-            }
-            return task;
-        });
-
-        let members = loadStoredData('group_members', defaultMembers).map((member, index) => {
-            const normalized = { bio: '', ...member };
-            if (!Array.isArray(normalized.profile)) {
-                normalized.profile = [];
-                if (normalized.bio) normalized.profile.push({ title: 'Giới thiệu bản thân', content: normalized.bio });
-                if (normalized.hobby) normalized.profile.push({ title: 'Sở thích', content: normalized.hobby });
-                if (normalized.quote) normalized.profile.push({ title: 'Slogan', content: normalized.quote });
-            }
-            normalized.profile = normalized.profile.map((section, sectionIndex) => ({
-                id: section.id || `p-${index}-${sectionIndex}-${Date.now()}`,
-                title: String(section.title ?? ''),
-                content: String(section.content ?? '')
-            }));
-            return normalized;
-        });
-
-        function setTheme(themeName) {
-            document.body.setAttribute('data-theme', themeName);
-            localStorage.setItem('preferred_theme', themeName);
+        .task-tile-sub {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            line-height: 1.4;
         }
 
-        const savedTheme = localStorage.getItem('preferred_theme');
-        if (savedTheme) setTheme(savedTheme);
-
-        function switchTab(event, tabId) {
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-            
-            document.getElementById(tabId).classList.add('active');
-            event.currentTarget.classList.add('active');
+        .task-tile-btn {
+            width: 100%;
+            max-width: 170px;
+            border-radius: 14px;
+            padding: 10px 14px;
         }
 
-        function getEmbedUrl(url) {
-            if (!url) return '';
-            if (url.includes('/edit')) {
-                return url.replace(/\/edit.*$/, '/preview');
-            }
-            return url;
-        }
-
-        function escapeHTML(value) {
-            return String(value ?? '').replace(/[&<>"']/g, character => ({
-                '&': '&amp;',
-                '<': '&lt;',
-                '>': '&gt;',
-                '"': '&quot;',
-                "'": '&#39;'
-            }[character]));
-        }
-
-        function getMemberAvatar(member) {
-            return member.avatar || `https://api.dicebear.com/7.x/adventurer/svg?seed=${encodeURIComponent(member.name || 'member')}`;
-        }
-
-        function renderExercises() {
-            const listContainer = document.getElementById('exerciseList');
-            const adminTaskList = document.getElementById('adminTaskList');
-            listContainer.innerHTML = '';
-            adminTaskList.innerHTML = '';
-
-            exerciseData.forEach((task, index) => {
-                const embedUrl = escapeHTML(getEmbedUrl(task.docLink));
-                const taskLabel = [task.code, task.title].filter(Boolean).map(escapeHTML).join(': ');
-                const safeDocLink = escapeHTML(task.docLink || '');
-                const taskDesc = escapeHTML(task.desc || '');
-
-                listContainer.innerHTML += `
-                    <div class="task-card task-list-item">
-                        <div class="task-header">
-                            <div class="task-list-title">
-                                <i class="fa-solid fa-book-open" style="color:var(--primary);"></i>
-                                <strong>${taskLabel || `Bài ${index + 1}`}</strong>
-                            </div>
-                            <button class="doc-preview-btn" id="taskToggle-${index}" onclick="toggleTaskDetails(${index})">
-                                <i class="fa-solid fa-chevron-down"></i> Xem bài
-                            </button>
-                        </div>
-                        <div id="taskDetails-${index}" class="task-details" style="display:none;">
-                            <p style="opacity:0.85; margin-bottom: 10px;">${taskDesc}</p>
-                            <a href="${safeDocLink}" target="_blank" rel="noopener noreferrer" class="task-title-link">
-                                <i class="fa-solid fa-file-word"></i> Mở tài liệu <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.8rem;"></i>
-                            </a>
-                            <button class="doc-preview-btn" style="margin-top:12px;" onclick="toggleDoc(${index})">
-                                <i class="fa-solid fa-eye"></i> Xem / Ẩn tài liệu ngay tại đây
-                            </button>
-                            <div id="docPreview-${index}" class="doc-iframe-container" style="display:none;">
-                                <iframe src="${embedUrl}" loading="lazy"></iframe>
-                            </div>
-                        </div>
-                    </div>
-                `;
-
-                adminTaskList.innerHTML += `
-                    <div style="display: flex; justify-content: space-between; align-items: center; background: var(--bg-color); padding: 10px 15px; border-radius: 12px; border: 1px solid var(--accent);">
-                        <span><strong>${taskLabel}</strong></span>
-                        <div>
-                            <button class="btn" style="padding: 6px 12px; font-size: 0.85rem;" onclick="editTask(${index})">Sửa</button>
-                            <button class="btn btn-danger" style="padding: 6px 12px; font-size: 0.85rem;" onclick="deleteTask(${index})">Xóa</button>
-                        </div>
-                    </div>
-                `;
-            });
-
-            localStorage.setItem('group_tasks', JSON.stringify(exerciseData));
-        }
-
-        function toggleTaskDetails(index) {
-            const details = document.getElementById(`taskDetails-${index}`);
-            const button = document.getElementById(`taskToggle-${index}`);
-            const isOpening = details.style.display === 'none';
-            details.style.display = isOpening ? 'block' : 'none';
-            button.innerHTML = isOpening
-                ? '<i class="fa-solid fa-chevron-up"></i> Thu gọn'
-                : '<i class="fa-solid fa-chevron-down"></i> Xem bài';
-        }
-
-        function toggleDoc(index) {
-            const previewBox = document.getElementById(`docPreview-${index}`);
-            previewBox.style.display = (previewBox.style.display === 'none') ? 'block' : 'none';
-        }
-
-        function saveTask() {
-            const index = document.getElementById('taskEditIndex').value;
-            const code = document.getElementById('taskCodeInput').value.trim();
-            const title = document.getElementById('taskTitleInput').value.trim();
-            const docLink = document.getElementById('taskDocLinkInput').value.trim();
-            const desc = document.getElementById('taskDescInput').value.trim();
-
-            if ((!code && !title) || !docLink) {
-                alert('Vui lòng nhập tên bài tập và link tài liệu!');
-                return;
-            }
-
-            const taskItem = { code, title, docLink, desc };
-
-            if (index === "-1") {
-                exerciseData.push(taskItem);
-            } else {
-                exerciseData[index] = taskItem;
-            }
-
-            resetTaskForm();
-            renderExercises();
-            alert('Lưu thành công!');
-        }
-
-        function editTask(index) {
-            const t = exerciseData[index];
-            document.getElementById('taskEditIndex').value = index;
-            document.getElementById('taskCodeInput').value = t.code || '';
-            document.getElementById('taskTitleInput').value = t.title || '';
-            document.getElementById('taskDocLinkInput').value = t.docLink;
-            document.getElementById('taskDescInput').value = t.desc || '';
-
-            document.getElementById('taskFormTitle').innerText = "✏️ Chỉnh sửa Bài Tập";
-            document.getElementById('cancelTaskBtn').style.display = "inline-block";
-        }
-
-        function deleteTask(index) {
-            if (confirm('Xóa bài tập này?')) {
-                exerciseData.splice(index, 1);
-                renderExercises();
-            }
-        }
-
-        function resetTaskForm() {
-            document.getElementById('taskEditIndex').value = "-1";
-            document.getElementById('taskCodeInput').value = "";
-            document.getElementById('taskTitleInput').value = "";
-            document.getElementById('taskDocLinkInput').value = "";
-            document.getElementById('taskDescInput').value = "";
-            document.getElementById('taskFormTitle').innerText = "📝 Thêm / Sửa Bài Tập";
-            document.getElementById('cancelTaskBtn').style.display = "none";
-        }
-
-        let activeBioIndex = null;
-
-        function persistMembers() {
-            try {
-                localStorage.setItem('group_members', JSON.stringify(members));
-                return true;
-            } catch (error) {
-                console.error('Không thể lưu hồ sơ thành viên:', error);
-                alert('Dung lượng lưu trong trình duyệt đã đầy. Hãy thử dùng ảnh nhỏ hơn.');
-                return false;
-            }
-        }
-
-        function renderMembers() {
-            const grid = document.getElementById('memberGrid');
-            const manageList = document.getElementById('manageList');
-            grid.innerHTML = '';
-            manageList.innerHTML = '';
-
-            members.forEach((m, index) => {
-                const name = escapeHTML(m.name || `Thành viên ${index + 1}`);
-                const role = escapeHTML(m.role || 'Thành viên');
-                const avatar = escapeHTML(getMemberAvatar(m));
-
-                // Trang danh sách chỉ hiển thị avatar và tên theo yêu cầu.
-                grid.innerHTML += `
-                    <div class="card">
-                        <button class="avatar-trigger" type="button" onclick="openBio(${index})" aria-label="Mở hồ sơ của ${name}" title="Mở hồ sơ">
-                            <img src="${avatar}" alt="Avatar của ${name}" onerror="this.onerror=null;this.src='https://api.dicebear.com/7.x/adventurer/svg?seed=member${index}'">
-                        </button>
-                        <button class="member-name-trigger" type="button" onclick="openBio(${index})" title="Mở hồ sơ">${name}</button>
-                        <button class="btn profile-view-btn" type="button" onclick="openBio(${index})">
-                            <i class="fa-solid fa-user"></i> Xem trang cá nhân
-                        </button>
-                    </div>
-                `;
-
-                manageList.innerHTML += `
-                    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; background:var(--bg-color); padding:10px 15px; border-radius:12px; border:1px solid var(--accent);">
-                        <span><strong>${name}</strong> (${role})</span>
-                        <div style="flex-shrink:0; display:flex; gap:6px;">
-                            <button class="btn" style="padding:6px 12px; font-size:.85rem;" onclick="editMember(${index})">Sửa</button>
-                            <button class="btn btn-danger" style="padding:6px 12px; font-size:.85rem;" onclick="deleteMember(${index})">Xóa</button>
-                        </div>
-                    </div>
-                `;
-            });
-            persistMembers();
-        }
-
-        function openBio(index) {
-            if (!members[index]) return;
-            activeBioIndex = index;
-            const member = members[index];
-            document.getElementById('bioAvatar').src = getMemberAvatar(member);
-            document.getElementById('bioAvatar').alt = `Ảnh đại diện của ${member.name || 'thành viên'}`;
-            document.getElementById('bioName').textContent = member.name || 'Thành viên';
-            document.getElementById('bioRole').textContent = member.role || 'Thành viên';
-            renderProfileEditor(member.profile || []);
-            document.getElementById('bioModal').classList.add('open');
-            document.body.style.overflow = 'hidden';
-            document.querySelector('.bio-close').focus();
-        }
-
-        function closeBio() {
-            document.getElementById('bioModal').classList.remove('open');
-            document.body.style.overflow = '';
-            activeBioIndex = null;
-        }
-
-        function handleBioOverlayClick(event) {
-            if (event.target.id === 'bioModal') closeBio();
-        }
-
-        document.addEventListener('keydown', event => {
-            if (event.key === 'Escape' && document.getElementById('bioModal').classList.contains('open')) closeBio();
-        });
-
-        function collectProfileSections() {
-            return Array.from(document.querySelectorAll('.profile-section-editor')).map((row, index) => ({
-                id: row.dataset.sectionId || `section-${Date.now()}-${index}`,
-                title: row.querySelector('.profile-section-title').value.trim(),
-                content: row.querySelector('.profile-section-content').value.trim()
-            }));
-        }
-
-        function renderProfileEditor(profile) {
-            const editor = document.getElementById('profileEditor');
-            editor.innerHTML = '';
-
-            if (!profile.length) {
-                const empty = document.createElement('p');
-                empty.textContent = 'Hồ sơ đang trống. Hãy thêm mục đầu tiên để giới thiệu bản thân nhé!';
-                empty.style.cssText = 'text-align:center;opacity:.7;padding:10px 4px;line-height:1.5;';
-                editor.appendChild(empty);
-                return;
-            }
-
-            profile.forEach((section, index) => {
-                const row = document.createElement('div');
-                row.className = 'profile-section-editor';
-                row.dataset.sectionId = section.id || `section-${Date.now()}-${index}`;
-
-                const top = document.createElement('div');
-                top.className = 'profile-section-top';
-                const title = document.createElement('input');
-                title.type = 'text';
-                title.className = 'profile-section-title';
-                title.placeholder = 'Tên mục, ví dụ: Sở thích';
-                title.maxLength = 60;
-                title.value = section.title || '';
-                title.setAttribute('aria-label', `Tên mục ${index + 1}`);
-
-                const remove = document.createElement('button');
-                remove.type = 'button';
-                remove.className = 'remove-section-btn';
-                remove.title = 'Xóa mục này';
-                remove.setAttribute('aria-label', `Xóa mục ${index + 1}`);
-                remove.innerHTML = '<i class="fa-solid fa-trash"></i>';
-                remove.addEventListener('click', () => removeProfileSection(index));
-                top.append(title, remove);
-
-                const content = document.createElement('textarea');
-                content.className = 'profile-section-content';
-                content.placeholder = 'Viết nội dung bạn muốn chia sẻ...';
-                content.rows = 3;
-                content.maxLength = 5000;
-                content.value = section.content || '';
-                content.setAttribute('aria-label', `Nội dung mục ${index + 1}`);
-
-                row.append(top, content);
-                editor.appendChild(row);
-            });
-        }
-
-        function addProfileSection() {
-            if (activeBioIndex === null || !members[activeBioIndex]) return;
-            const profile = collectProfileSections();
-            profile.push({ id: `new-${Date.now()}`, title: 'Mục mới', content: '' });
-            renderProfileEditor(profile);
-            const inputs = document.querySelectorAll('.profile-section-title');
-            if (inputs.length) {
-                inputs[inputs.length - 1].focus();
-                inputs[inputs.length - 1].select();
-            }
-        }
-
-        function removeProfileSection(index) {
-            const profile = collectProfileSections();
-            profile.splice(index, 1);
-            renderProfileEditor(profile);
-        }
-
-        function saveBioProfile() {
-            if (activeBioIndex === null || !members[activeBioIndex]) return;
-            const profile = collectProfileSections()
-                .filter(section => section.title || section.content);
-            members[activeBioIndex].profile = profile;
-
-            // Giữ các trường cũ đồng bộ để tương thích với mục Quản lý thành viên.
-            const findContent = title => profile.find(section => section.title.toLocaleLowerCase('vi') === title.toLocaleLowerCase('vi'))?.content || '';
-            members[activeBioIndex].bio = findContent('Giới thiệu bản thân');
-            members[activeBioIndex].hobby = findContent('Sở thích');
-            members[activeBioIndex].quote = findContent('Slogan');
-
-            persistMembers();
-            renderProfileEditor(profile);
-            alert('Đã lưu hồ sơ thành viên!');
-        }
-
-        function updateBioAvatar(event) {
-            const file = event.target.files && event.target.files[0];
-            if (!file || activeBioIndex === null) return;
-            if (!file.type.startsWith('image/')) {
-                alert('Vui lòng chọn một tệp hình ảnh.');
-                event.target.value = '';
-                return;
-            }
-            if (file.size > 10 * 1024 * 1024) {
-                alert('Ảnh quá lớn. Vui lòng chọn ảnh nhỏ hơn 10 MB.');
-                event.target.value = '';
-                return;
-            }
-
-            const objectUrl = URL.createObjectURL(file);
-            const image = new Image();
-            image.onload = () => {
-                const canvas = document.createElement('canvas');
-                const side = 360;
-                canvas.width = side;
-                canvas.height = side;
-                const context = canvas.getContext('2d');
-                const cropSide = Math.min(image.naturalWidth, image.naturalHeight);
-                const cropX = (image.naturalWidth - cropSide) / 2;
-                const cropY = (image.naturalHeight - cropSide) / 2;
-                context.drawImage(image, cropX, cropY, cropSide, cropSide, 0, 0, side, side);
-
-                try {
-                    members[activeBioIndex].avatar = canvas.toDataURL('image/jpeg', 0.76);
-                    document.getElementById('bioAvatar').src = members[activeBioIndex].avatar;
-                    renderMembers();
-                    alert('Đã cập nhật avatar!');
-                } catch (error) {
-                    console.error(error);
-                    alert('Không thể lưu ảnh này. Vui lòng thử ảnh khác.');
-                }
-                URL.revokeObjectURL(objectUrl);
-                event.target.value = '';
-            };
-            image.onerror = () => {
-                URL.revokeObjectURL(objectUrl);
-                event.target.value = '';
-                alert('Không thể đọc ảnh. Vui lòng thử tệp khác.');
-            };
-            image.src = objectUrl;
-        }
-
-        function saveMember() {
-            const index = document.getElementById('editIndex').value;
-            const name = document.getElementById('nameInput').value.trim();
-            const role = document.getElementById('roleInput').value.trim();
-            const avatar = document.getElementById('avatarInput').value.trim();
-            const hobby = document.getElementById('hobbyInput').value.trim();
-            const bio = document.getElementById('bioInput').value.trim();
-            const quote = document.getElementById('quoteInput').value.trim();
-
-            if (!name || !role) {
-                alert('Nhập tên và vai trò!');
-                return;
-            }
-
-            const standardProfile = [
-                { id: `intro-${Date.now()}`, title: 'Giới thiệu bản thân', content: bio },
-                { id: `hobby-${Date.now()}`, title: 'Sở thích', content: hobby },
-                { id: `slogan-${Date.now()}`, title: 'Slogan', content: quote }
-            ];
-            const previous = index === "-1" ? null : members[Number(index)];
-            const customProfile = previous?.profile?.filter(section =>
-                !['giới thiệu bản thân', 'sở thích', 'slogan'].includes((section.title || '').toLocaleLowerCase('vi'))
-            ) || [];
-            const memberData = { name, role, avatar, hobby, bio, quote, profile: [...standardProfile, ...customProfile] };
-
-            if (index === "-1") {
-                members.push(memberData);
-            } else {
-                members[Number(index)] = memberData;
-            }
-
-            resetForm();
-            renderMembers();
-            alert('Lưu thành công!');
-        }
-
-        function editMember(index) {
-            const m = members[index];
-            document.getElementById('editIndex').value = index;
-            document.getElementById('nameInput').value = m.name;
-            document.getElementById('roleInput').value = m.role;
-            document.getElementById('avatarInput').value = m.avatar || '';
-            document.getElementById('hobbyInput').value = m.hobby || (m.profile || []).find(section => section.title === 'Sở thích')?.content || '';
-            document.getElementById('bioInput').value = m.bio || (m.profile || []).find(section => section.title === 'Giới thiệu bản thân')?.content || '';
-            document.getElementById('quoteInput').value = m.quote || (m.profile || []).find(section => section.title === 'Slogan')?.content || '';
-            
-            document.getElementById('formTitle').innerText = "✏️ Chỉnh sửa thành viên";
-            document.getElementById('cancelBtn').style.display = "inline-block";
-        }
-
-        function deleteMember(index) {
-            if (confirm('Xóa thành viên này?')) {
-                members.splice(index, 1);
-                renderMembers();
-            }
-        }
-
-        function resetForm() {
-            document.getElementById('editIndex').value = "-1";
-            document.getElementById('nameInput').value = "";
-            document.getElementById('roleInput').value = "";
-            document.getElementById('avatarInput').value = "";
-            document.getElementById('hobbyInput').value = "";
-            document.getElementById('bioInput').value = "";
-            document.getElementById('quoteInput').value = "";
-            document.getElementById('formTitle').innerText = "➕ Thêm / Chỉnh sửa thành viên";
-            document.getElementById('cancelBtn').style.display = "none";
-        }
-
-        renderMembers();
-        renderExercises();
-    </script>
-</body>
-</html>
+        /* --- TRANG CHI TIẾT BÀI TẬP --- */
+        .task-detail-card {
+            background: var(--card-bg);
+            padding: 28px;
+            border-radius: 26px;
