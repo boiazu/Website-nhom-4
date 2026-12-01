@@ -348,6 +348,21 @@
             margin: 10px 0;
         }
 
+        .doc-iframe-container {
+            margin-top: 16px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid var(--accent);
+            background: #fff;
+        }
+
+        .doc-iframe-container iframe {
+            width: 100%;
+            height: 620px;
+            border: none;
+            display: block;
+        }
+
         footer {
             text-align: center;
             padding: 20px;
@@ -570,11 +585,9 @@
 
     <script>
         // =========================================================================
-        // CẤU HÌNH FILE GOOGLE DOCS ĐÃ XUẤT BẢN (CÁCH 2: TỰ TÁCH TỪNG BÀI)
-        // 1. Trong Google Docs: Tệp -> Chia sẻ -> Xuất bản lên web -> Xuất bản
-        // 2. Dán link có dạng .../pub vào PUBLISHED_DOC_URL bên dưới
+        // LINK GOOGLE DOCS ĐÃ XUẤT BẢN CỦA NHÓM 4 (TỰ TÁCH TỪNG BÀI)
         // =========================================================================
-        const PUBLISHED_DOC_URL = "https://docs.google.com/document/d/e/2PACX-1vT_THAY_LINK_PUB_CUA_BAN_TAI_DAY/pub";
+        const PUBLISHED_DOC_URL = "https://docs.google.com/document/d/e/2PACX-1vQ-Xluq5kwK5YRRDLAJLboynJU1fcXZFsEcAOf7DAS3uEJ2BaaMplFniHlDRyUHhyk2hf5EYN2rQG1n/pub";
         const FALLBACK_DOC_LINK = "https://docs.google.com/document/d/12l3FTe1Eg9x21K-DiKGwtxSIyidgC09syAqHxAk-MF0/edit?usp=drivesdk";
 
         const exerciseData = [
@@ -836,7 +849,6 @@
             `).join('');
         }
 
-        // --- TỰ ĐỘNG TÁCH NỘI DUNG TỪNG BÀI TỪ FILE DOCS ĐÃ XUẤT BẢN ---
         let cachedDocBlocks = null;
 
         function normalizeHeading(text) {
@@ -848,9 +860,8 @@
         }
 
         function buildHeadingVariants(title) {
-            const base = normalizeHeading(title); // vd: "bài 3, 4" hoặc "bài 9"
+            const base = normalizeHeading(title);
             const variants = new Set([base]);
-            // Hỗ trợ thêm biến thể bỏ dấu phẩy/khoảng trắng như "bài 3,4" hoặc "bài 3 4"
             variants.add(base.replace(/,\s*/g, ','));
             variants.add(base.replace(/,\s*/g, ' '));
             return Array.from(variants);
@@ -858,10 +869,6 @@
 
         async function loadPublishedDocBlocks() {
             if (cachedDocBlocks) return cachedDocBlocks;
-
-            if (!PUBLISHED_DOC_URL || PUBLISHED_DOC_URL.includes("THAY_LINK_PUB")) {
-                throw new Error("Chưa cấu hình PUBLISHED_DOC_URL");
-            }
 
             const fetchUrl = PUBLISHED_DOC_URL.includes('?')
                 ? `${PUBLISHED_DOC_URL}&t=${Date.now()}`
@@ -877,10 +884,8 @@
             const doc = parser.parseFromString(htmlText, 'text/html');
             const root = doc.querySelector('#contents') || doc.body;
 
-            // Gỡ bỏ thẻ style/script rác từ Google Docs để không làm hỏng giao diện web
             root.querySelectorAll('style, script').forEach(el => el.remove());
 
-            // Lấy các khối cấp cao nhất bên trong tài liệu
             const blocks = Array.from(root.children).filter(el => {
                 const txt = (el.textContent || '').trim();
                 const hasMedia = el.querySelector('table, img, ul, ol');
@@ -927,14 +932,14 @@
             if (!task) return;
 
             const safeTitle = escapeHTML(task.title);
-            const docRefLink = escapeHTML(PUBLISHED_DOC_URL.includes("THAY_LINK_PUB") ? FALLBACK_DOC_LINK : PUBLISHED_DOC_URL);
+            const docRefLink = escapeHTML(PUBLISHED_DOC_URL || FALLBACK_DOC_LINK);
 
             const detailContainer = document.getElementById('taskDetailContent');
             detailContainer.innerHTML = `
                 <div class="task-detail-header">
                     <h2><i class="fa-solid fa-book-open"></i> ${safeTitle}</h2>
                     <a href="${docRefLink}" target="_blank" rel="noopener noreferrer" class="btn">
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Mở file Google Docs gốc
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Mở bản xuất bản đầy đủ
                     </a>
                 </div>
                 <div id="taskExtractedBody" class="extracted-task-content">
@@ -954,7 +959,7 @@
                     bodyBox.innerHTML = sectionHtml;
                 } else {
                     bodyBox.innerHTML = `
-                        <p style="margin-bottom: 12px;">Chưa tìm thấy tiêu đề khớp chính xác với <strong>${safeTitle}</strong> trong file Docs đã xuất bản. Hãy kiểm tra xem trong file Docs đã ghi dòng tiêu đề <strong>${safeTitle}</strong> chưa.</p>
+                        <p style="margin-bottom: 12px;">Chưa tìm thấy tiêu đề khớp chính xác với <strong>${safeTitle}</strong> trong tài liệu đã xuất bản. Hãy kiểm tra lại dòng tiêu đề <strong>${safeTitle}</strong> trong Google Docs hoặc xem toàn bộ bản xuất bản bên dưới:</p>
                         <div class="doc-iframe-container">
                             <iframe src="${escapeHTML(PUBLISHED_DOC_URL.replace(/\/pub.*$/, '/pub?embedded=true'))}" loading="lazy"></iframe>
                         </div>
@@ -962,9 +967,9 @@
                 }
             } catch (err) {
                 bodyBox.innerHTML = `
-                    <p style="margin-bottom: 12px;">Hãy bấm <strong>Tệp → Chia sẻ → Xuất bản lên web</strong> trong Google Docs và dán link <code>.../pub</code> vào biến <code>PUBLISHED_DOC_URL</code> trong code để tự động tách từng bài.</p>
+                    <p style="margin-bottom: 12px;">Không thể tự động tách nội dung do giới hạn kết nối/CORS của trình duyệt, hiển thị bản xuất bản đầy đủ bên dưới:</p>
                     <div class="doc-iframe-container">
-                        <iframe src="${escapeHTML(FALLBACK_DOC_LINK.replace(/\/edit.*$/, '/preview'))}" loading="lazy"></iframe>
+                        <iframe src="${escapeHTML(PUBLISHED_DOC_URL.replace(/\/pub.*$/, '/pub?embedded=true'))}" loading="lazy"></iframe>
                     </div>
                 `;
             }
@@ -976,4 +981,3 @@
     </script>
 </body>
 </html>
-
