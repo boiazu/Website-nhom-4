@@ -212,6 +212,18 @@
         }
 
         .member-name-trigger:hover { color: var(--primary); }
+
+        .profile-view-btn {
+            margin-top: 5px;
+            width: min(100%, 220px);
+            border-radius: 14px;
+            padding: 10px 16px;
+            font-size: .95rem;
+            background: var(--primary);
+            color: #fff;
+            transition: transform .18s ease, filter .18s ease;
+        }
+        .profile-view-btn:hover { transform: translateY(-2px); filter: brightness(1.04); }
         .avatar-trigger:focus-visible,
         .member-name-trigger:focus-visible,
         .mini-btn:focus-visible,
@@ -396,6 +408,10 @@
             .member-name-trigger { font-size: 1.05rem; }
             .mini-btn { font-size: .8rem; padding: 8px 10px; }
         }
+
+        .task-list-title { display:flex; align-items:center; gap:10px; font-size:1.12rem; color:var(--text-color); }
+        .task-details { margin-top:14px; padding-top:14px; border-top:1px solid var(--accent); }
+        .task-list-item .task-header { margin-bottom:0; }
 
         .task-card {
             background: var(--card-bg);
@@ -740,20 +756,27 @@
                 const taskDesc = escapeHTML(task.desc || '');
 
                 listContainer.innerHTML += `
-                    <div class="task-card">
+                    <div class="task-card task-list-item">
                         <div class="task-header">
-                            <div>
-                                <a href="${safeDocLink}" target="_blank" rel="noopener noreferrer" class="task-title-link">
-                                    <i class="fa-solid fa-file-word"></i> ${taskLabel} <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.8rem;"></i>
-                                </a>
+                            <div class="task-list-title">
+                                <i class="fa-solid fa-book-open" style="color:var(--primary);"></i>
+                                <strong>${taskLabel || `Bài ${index + 1}`}</strong>
                             </div>
-                            <button class="doc-preview-btn" onclick="toggleDoc(${index})">
-                                <i class="fa-solid fa-eye"></i> Ẩn / Hiện Docs
+                            <button class="doc-preview-btn" id="taskToggle-${index}" onclick="toggleTaskDetails(${index})">
+                                <i class="fa-solid fa-chevron-down"></i> Xem bài
                             </button>
                         </div>
-                        <p style="opacity:0.85; margin-bottom: 10px;">${taskDesc}</p>
-                        <div id="docPreview-${index}" class="doc-iframe-container">
-                            <iframe src="${embedUrl}" loading="lazy"></iframe>
+                        <div id="taskDetails-${index}" class="task-details" style="display:none;">
+                            <p style="opacity:0.85; margin-bottom: 10px;">${taskDesc}</p>
+                            <a href="${safeDocLink}" target="_blank" rel="noopener noreferrer" class="task-title-link">
+                                <i class="fa-solid fa-file-word"></i> Mở tài liệu <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.8rem;"></i>
+                            </a>
+                            <button class="doc-preview-btn" style="margin-top:12px;" onclick="toggleDoc(${index})">
+                                <i class="fa-solid fa-eye"></i> Xem / Ẩn tài liệu ngay tại đây
+                            </button>
+                            <div id="docPreview-${index}" class="doc-iframe-container" style="display:none;">
+                                <iframe src="${embedUrl}" loading="lazy"></iframe>
+                            </div>
                         </div>
                     </div>
                 `;
@@ -770,6 +793,16 @@
             });
 
             localStorage.setItem('group_tasks', JSON.stringify(exerciseData));
+        }
+
+        function toggleTaskDetails(index) {
+            const details = document.getElementById(`taskDetails-${index}`);
+            const button = document.getElementById(`taskToggle-${index}`);
+            const isOpening = details.style.display === 'none';
+            details.style.display = isOpening ? 'block' : 'none';
+            button.innerHTML = isOpening
+                ? '<i class="fa-solid fa-chevron-up"></i> Thu gọn'
+                : '<i class="fa-solid fa-chevron-down"></i> Xem bài';
         }
 
         function toggleDoc(index) {
@@ -862,6 +895,9 @@
                             <img src="${avatar}" alt="Avatar của ${name}" onerror="this.onerror=null;this.src='https://api.dicebear.com/7.x/adventurer/svg?seed=member${index}'">
                         </button>
                         <button class="member-name-trigger" type="button" onclick="openBio(${index})" title="Mở hồ sơ">${name}</button>
+                        <button class="btn profile-view-btn" type="button" onclick="openBio(${index})">
+                            <i class="fa-solid fa-user"></i> Xem trang cá nhân
+                        </button>
                     </div>
                 `;
 
