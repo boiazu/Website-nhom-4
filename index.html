@@ -1055,7 +1055,6 @@
         const MAMBO_GLB_URL = './assets/models/mambo.glb';
         const CARROT_GLTF_URL = './assets/models/carrot/scene.gltf';
 
-        // Bật true để xem trong Console (F12) danh sách vật liệu của model Mambo khi debug texture
         const DEBUG_MAMBO = false;
 
         const loader = new GLTFLoader();
@@ -1065,25 +1064,17 @@
             loadedCarrotTemplate = gltf.scene;
         }, undefined, () => {});
 
-        // ---------------------------------------------------------------------
-        // TẢI MODEL MAMBO MỘT LẦN DUY NHẤT — dock và minigame cùng dùng chung
-        // ---------------------------------------------------------------------
         const mamboSourcePromise = new Promise((resolve) => {
             loader.load(MAMBO_GLB_URL, (gltf) => resolve(gltf.scene), undefined, () => resolve(null));
         });
 
-        // Màu tạm cho từng vật liệu — file mambo.glb hiện KHÔNG chứa texture nào,
-        // nên nếu không tô màu thì model sẽ trắng/đen. Sửa mã màu ở đây nếu muốn đổi.
         const MAMBO_FALLBACK_COLORS = {
             Body: 0xdfe3f5, Face: 0xfff0e8, Cheek: 0xffc4cc, Mouth: 0xd9667a,
             Eyes: 0xf0a830, Hair: 0xe9a3a8, Tail: 0xe9a3a8,
             Brows_L: 0xb86f78, Brows_R: 0xb86f78
         };
 
-        // Chuẩn bị model Mambo (umamusume) để hiển thị đúng trong three.js
         function fixMamboMaterials(root, renderer) {
-            // 1) Xoá các mesh phụ: khối vật lý của MMD (mmd_tools_rigid_*) và lớp "Transparent".
-            //    Đây chính là những khối màu lạ/sọc phủ lên người Mambo.
             const toRemove = [];
             root.traverse((o) => {
                 if (!o.isMesh) return;
@@ -1094,12 +1085,10 @@
             });
             toRemove.forEach((o) => o.parent && o.parent.remove(o));
 
-            // 2) Xử lý vật liệu còn lại
             const maxAniso = renderer.capabilities.getMaxAnisotropy();
             const convert = (m) => {
                 if (!m) return m;
                 if (m.map) {
-                    // Có texture (nếu sau này bạn export lại kèm ảnh): đặt đúng sRGB + lọc mịn
                     m.map.colorSpace = THREE.SRGBColorSpace;
                     m.map.anisotropy = maxAniso;
                     m.map.needsUpdate = true;
@@ -1114,20 +1103,18 @@
                     m.needsUpdate = true;
                     return m;
                 }
-                // Không có texture: glTF mặc định metalness=1 nên sẽ đen kịt -> thay bằng màu phẳng
                 const color = MAMBO_FALLBACK_COLORS[m.name] ?? 0xffffff;
                 return new THREE.MeshLambertMaterial({ color, side: THREE.DoubleSide, name: m.name });
             };
 
             root.traverse((o) => {
                 if (!o.isMesh) return;
-                o.frustumCulled = false; // tránh mesh biến mất khi xoay
+                o.frustumCulled = false;
                 o.material = Array.isArray(o.material) ? o.material.map(convert) : convert(o.material);
                 if (DEBUG_MAMBO) console.log('[Mambo]', o.name, o.material.name, !!o.material.map);
             });
         }
 
-        // Tạo bản sao độc lập của Mambo (SkeletonUtils giữ đúng khung xương nếu model có animation/skin)
         async function cloneMambo(renderer) {
             const src = await mamboSourcePromise;
             if (!src) return null;
@@ -1220,7 +1207,6 @@
             return obj;
         }
 
-        // Giữ canvas luôn khớp kích thước khung chứa (tránh bị cắt/lệch khi layout đổi)
         function bindCanvasToElement(el, renderer, camera) {
             renderer.domElement.style.display = 'block';
             renderer.domElement.style.width = '100%';
@@ -1236,7 +1222,6 @@
             sync();
         }
 
-        // Chỉ nhìn theo chuột khi đang ở Trang chủ
         function isOnHomePage() {
             const portal = document.getElementById('groupPortal');
             const portalVisible = portal && getComputedStyle(portal).display !== 'none';
@@ -1244,7 +1229,7 @@
         }
 
         // ---------------------------------------------------------------------
-        // 1. LINH VẬT MAMBO Ở CHÍNH GIỮA MÉP DƯỚI MÀN HÌNH
+        // 1. LINH VẬT MAMBO NHỎ Ở MÉP DƯỚI — BẤM VÀO CHỈ TICK NHẸ RIÊNG LẺ
         // ---------------------------------------------------------------------
         const dockEl = document.getElementById('mamboDock');
         const dockScene = new THREE.Scene();
@@ -1277,7 +1262,16 @@
 
         let mouseNormX = 0;
         let mouseNormY = 0;
-        let happyBoost = 0;
+        let dockTickProgress = 0;     // Tiến trình tick nhẹ riêng của Mambo nhỏ
+        let dockTickDir = 1;          // Đổi chiều nghiêng nhẹ mỗi lần bấm
+        let gameEatJump = 0;          // Nhảy vui riêng của Mambo trong minigame khi ăn cà rốt
+
+        dockEl.title = "Mambo đang nhìn theo chuột! Bấm để tick nhẹ";
+        dockEl.onclick = (e) => {
+            e.stopPropagation();
+            dockTickProgress = 1;
+            dockTickDir *= -1;
+        };
 
         window.addEventListener('mousemove', (e) => {
             mouseNormX = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
@@ -1285,7 +1279,7 @@
         }, { passive: true });
 
         // ---------------------------------------------------------------------
-        // 2. MINIGAME THẢ CÀ RỐT — DÙNG CHUNG MODEL MAMBO VỚI DOCK
+        // 2. MINIGAME THẢ CÀ RỐT
         // ---------------------------------------------------------------------
         const arenaEl = document.getElementById('carrotArena');
         const gameScene = new THREE.Scene();
@@ -1303,7 +1297,6 @@
         gameLight.position.set(3, 6, 5);
         gameScene.add(gameLight);
 
-        // Mambo đứng sát đáy khung, thấy trọn cả người (cao ~2.35 → từ y≈-2.7 đến y≈-0.35)
         const GAME_BASE_Y = -1.5;
         const eaterPivot = new THREE.Group();
         eaterPivot.position.set(0, GAME_BASE_Y, 0);
@@ -1387,26 +1380,38 @@
         function animateAll() {
             requestAnimationFrame(animateAll);
 
-            // --- Dock: chỉ nhìn theo chuột ở Trang chủ, các trang khác nhìn thẳng ---
+            // --- Dock: tick nhẹ riêng (nhún 0.07 + nghiêng z nhẹ) khi bấm ---
             const followMouse = isOnHomePage();
             const targetDockYaw = followMouse ? mouseNormX * 0.55 : 0;
             const targetDockPitch = followMouse ? mouseNormY * 0.32 : 0;
+
+            let tickHop = 0;
+            let tickTilt = 0;
+            let tickScale = 1;
+            if (dockTickProgress > 0) {
+                dockTickProgress = Math.max(0, dockTickProgress - 0.09);
+                const wave = Math.sin((1 - dockTickProgress) * Math.PI);
+                tickHop = wave * 0.07;
+                tickTilt = wave * 0.14 * dockTickDir;
+                tickScale = 1 + wave * 0.05;
+            }
+
+            dockRoot.position.y = tickHop;
+            dockRoot.rotation.z += (tickTilt - dockRoot.rotation.z) * 0.35;
+            dockRoot.scale.setScalar(tickScale);
             dockRoot.rotation.y += (targetDockYaw - dockRoot.rotation.y) * 0.12;
             dockRoot.rotation.x += (targetDockPitch - dockRoot.rotation.x) * 0.12;
-
-            if (happyBoost > 0) {
-                happyBoost = Math.max(0, happyBoost - 0.04);
-                const hop = Math.sin(happyBoost * Math.PI) * 0.25;
-                dockRoot.position.y = hop;
-                eaterPivot.position.y = GAME_BASE_Y + hop;
-            } else {
-                dockRoot.position.y = 0;
-                eaterPivot.position.y = GAME_BASE_Y;
-            }
             dockRenderer.render(dockScene, dockCamera);
 
-            // --- Minigame: bỏ qua khi khung game đang bị ẩn (không ở Trang chủ) ---
+            // --- Minigame: bỏ qua khi khung game đang bị ẩn ---
             if (!arenaEl.offsetParent) return;
+
+            if (gameEatJump > 0) {
+                gameEatJump = Math.max(0, gameEatJump - 0.04);
+                eaterPivot.position.y = GAME_BASE_Y + Math.sin(gameEatJump * Math.PI) * 0.25;
+            } else {
+                eaterPivot.position.y = GAME_BASE_Y;
+            }
 
             if (fallingCarrots.length > 0) {
                 mamboTargetX = fallingCarrots[fallingCarrots.length - 1].mesh.position.x;
@@ -1426,7 +1431,7 @@
                 if (dx < 0.95 && dy < 1.15) {
                     score += 10;
                     fedCount += 1;
-                    happyBoost = 1;
+                    gameEatJump = 1;
                     document.getElementById('carrotScore').textContent = String(score);
                     document.getElementById('carrotFed').textContent = String(fedCount);
                     gameScene.remove(c.mesh);
