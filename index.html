@@ -1054,8 +1054,106 @@
 
         const MAMBO_GLB_URL = './assets/models/mambo.glb';
         const CARROT_GLTF_URL = './assets/models/carrot/scene.gltf';
+        // Nếu bạn upload file âm thanh tại ./assets/audio/mambo.mp3 thì nó sẽ tự phát
+        const MAMBO_SOUND_URL = './assets/audio/mambo.mp3';
 
         const DEBUG_MAMBO = false;
+
+        // ---------------------------------------------------------------------
+        // HỆ THỐNG ÂM THANH (CÓ FILE MP3 THÌ DÙNG MP3, KHÔNG CÓ THÌ DÙNG SYNTH)
+        // ---------------------------------------------------------------------
+        let soundEnabled = true;
+        let audioCtx = null;
+        let hasExternalAudio = false;
+        const mamboAudio = new Audio(MAMBO_SOUND_URL);
+        mamboAudio.preload = 'auto';
+        mamboAudio.volume = 0.75;
+        mamboAudio.addEventListener('canplaythrough', () => { hasExternalAudio = true; }, { once: true });
+        mamboAudio.addEventListener('error', () => { hasExternalAudio = false; });
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                const Ctx = window.AudioContext || window.webkitAudioContext;
+                if (Ctx) audioCtx = new Ctx();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+            }
+            return audioCtx;
+        }
+
+        function playSynthTick() {
+            const ctx = getAudioContext();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+
+            // Tiếng "mambo/boing" ngắn vui tai 2 nốt nâng cao độ
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(520, now);
+            osc.frequency.exponentialRampToValueAtTime(880, now + 0.09);
+
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.16, now + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.15);
+        }
+
+        function playCarrotEat() {
+            if (!soundEnabled) return;
+            const ctx = getAudioContext();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(660, now);
+            osc.frequency.exponentialRampToValueAtTime(1040, now + 0.11);
+
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.14, now + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.14);
+        }
+
+        function playMamboTickSound() {
+            if (!soundEnabled) return;
+            if (hasExternalAudio) {
+                mamboAudio.currentTime = 0;
+                mamboAudio.play().catch(() => playSynthTick());
+            } else {
+                playSynthTick();
+            }
+        }
+
+        // Thêm nút bật/tắt âm thanh gọn vào thanh điểm minigame
+        const scoreBadge = document.querySelector('.score-badge');
+        if (scoreBadge && !document.getElementById('toggleSoundBtn')) {
+            const soundBtn = document.createElement('button');
+            soundBtn.id = 'toggleSoundBtn';
+            soundBtn.type = 'button';
+            soundBtn.className = 'btn';
+            soundBtn.style.padding = '6px 12px';
+            soundBtn.style.fontSize = '0.85rem';
+            soundBtn.innerHTML = '<i class="fa-solid fa-volume-high"></i> Tiếng';
+            soundBtn.onclick = () => {
+                soundEnabled = !soundEnabled;
+                soundBtn.innerHTML = soundEnabled
+                    ? '<i class="fa-solid fa-volume-high"></i> Tiếng'
+                    : '<i class="fa-solid fa-volume-xmark"></i> Tắt';
+            };
+            scoreBadge.appendChild(soundBtn);
+        }
 
         const loader = new GLTFLoader();
         let loadedCarrotTemplate = null;
@@ -1229,7 +1327,7 @@
         }
 
         // ---------------------------------------------------------------------
-        // 1. LINH VẬT MAMBO NHỎ Ở MÉP DƯỚI — BẤM VÀO CHỈ TICK NHẸ RIÊNG LẺ
+        // 1. LINH VẬT MAMBO NHỎ Ở MÉP DƯỚI
         // ---------------------------------------------------------------------
         const dockEl = document.getElementById('mamboDock');
         const dockScene = new THREE.Scene();
@@ -1262,15 +1360,16 @@
 
         let mouseNormX = 0;
         let mouseNormY = 0;
-        let dockTickProgress = 0;     // Tiến trình tick nhẹ riêng của Mambo nhỏ
-        let dockTickDir = 1;          // Đổi chiều nghiêng nhẹ mỗi lần bấm
-        let gameEatJump = 0;          // Nhảy vui riêng của Mambo trong minigame khi ăn cà rốt
+        let dockTickProgress = 0;
+        let dockTickDir = 1;
+        let gameEatJump = 0;
 
-        dockEl.title = "Mambo đang nhìn theo chuột! Bấm để tick nhẹ";
+        dockEl.title = "Mambo đang nhìn theo chuột! Bấm để tick nhẹ + phát tiếng";
         dockEl.onclick = (e) => {
             e.stopPropagation();
             dockTickProgress = 1;
             dockTickDir *= -1;
+            playMamboTickSound();
         };
 
         window.addEventListener('mousemove', (e) => {
@@ -1380,7 +1479,6 @@
         function animateAll() {
             requestAnimationFrame(animateAll);
 
-            // --- Dock: tick nhẹ riêng (nhún 0.07 + nghiêng z nhẹ) khi bấm ---
             const followMouse = isOnHomePage();
             const targetDockYaw = followMouse ? mouseNormX * 0.55 : 0;
             const targetDockPitch = followMouse ? mouseNormY * 0.32 : 0;
@@ -1403,7 +1501,6 @@
             dockRoot.rotation.x += (targetDockPitch - dockRoot.rotation.x) * 0.12;
             dockRenderer.render(dockScene, dockCamera);
 
-            // --- Minigame: bỏ qua khi khung game đang bị ẩn ---
             if (!arenaEl.offsetParent) return;
 
             if (gameEatJump > 0) {
@@ -1432,6 +1529,7 @@
                     score += 10;
                     fedCount += 1;
                     gameEatJump = 1;
+                    playCarrotEat();
                     document.getElementById('carrotScore').textContent = String(score);
                     document.getElementById('carrotFed').textContent = String(fedCount);
                     gameScene.remove(c.mesh);
