@@ -1050,9 +1050,13 @@
     <script type="module">
         import * as THREE from 'three';
         import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+        import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 
         const MAMBO_GLB_URL = './assets/models/mambo.glb';
         const CARROT_GLTF_URL = './assets/models/carrot/scene.gltf';
+
+        // Bật true để xem trong Console (F12) danh sách vật liệu của model Mambo khi debug texture
+        const DEBUG_MAMBO = false;
 
         const loader = new GLTFLoader();
         let loadedCarrotTemplate = null;
@@ -1060,6 +1064,77 @@
         loader.load(CARROT_GLTF_URL, (gltf) => {
             loadedCarrotTemplate = gltf.scene;
         }, undefined, () => {});
+
+        // ---------------------------------------------------------------------
+        // TẢI MODEL MAMBO MỘT LẦN DUY NHẤT — dock và minigame cùng dùng chung
+        // ---------------------------------------------------------------------
+        const mamboSourcePromise = new Promise((resolve) => {
+            loader.load(MAMBO_GLB_URL, (gltf) => resolve(gltf.scene), undefined, () => resolve(null));
+        });
+
+        // Màu tạm cho từng vật liệu — file mambo.glb hiện KHÔNG chứa texture nào,
+        // nên nếu không tô màu thì model sẽ trắng/đen. Sửa mã màu ở đây nếu muốn đổi.
+        const MAMBO_FALLBACK_COLORS = {
+            Body: 0xdfe3f5, Face: 0xfff0e8, Cheek: 0xffc4cc, Mouth: 0xd9667a,
+            Eyes: 0xf0a830, Hair: 0xe9a3a8, Tail: 0xe9a3a8,
+            Brows_L: 0xb86f78, Brows_R: 0xb86f78
+        };
+
+        // Chuẩn bị model Mambo (umamusume) để hiển thị đúng trong three.js
+        function fixMamboMaterials(root, renderer) {
+            // 1) Xoá các mesh phụ: khối vật lý của MMD (mmd_tools_rigid_*) và lớp "Transparent".
+            //    Đây chính là những khối màu lạ/sọc phủ lên người Mambo.
+            const toRemove = [];
+            root.traverse((o) => {
+                if (!o.isMesh) return;
+                const mats = Array.isArray(o.material) ? o.material : [o.material];
+                if (mats.some((m) => m && (/^mmd_tools_rigid/.test(m.name) || m.name === 'Transparent'))) {
+                    toRemove.push(o);
+                }
+            });
+            toRemove.forEach((o) => o.parent && o.parent.remove(o));
+
+            // 2) Xử lý vật liệu còn lại
+            const maxAniso = renderer.capabilities.getMaxAnisotropy();
+            const convert = (m) => {
+                if (!m) return m;
+                if (m.map) {
+                    // Có texture (nếu sau này bạn export lại kèm ảnh): đặt đúng sRGB + lọc mịn
+                    m.map.colorSpace = THREE.SRGBColorSpace;
+                    m.map.anisotropy = maxAniso;
+                    m.map.needsUpdate = true;
+                    m.metalness = 0;
+                    m.roughness = 0.8;
+                    m.side = THREE.DoubleSide;
+                    if (m.transparent || m.alphaMap) {
+                        m.alphaTest = 0.4;
+                        m.transparent = false;
+                        m.depthWrite = true;
+                    }
+                    m.needsUpdate = true;
+                    return m;
+                }
+                // Không có texture: glTF mặc định metalness=1 nên sẽ đen kịt -> thay bằng màu phẳng
+                const color = MAMBO_FALLBACK_COLORS[m.name] ?? 0xffffff;
+                return new THREE.MeshLambertMaterial({ color, side: THREE.DoubleSide, name: m.name });
+            };
+
+            root.traverse((o) => {
+                if (!o.isMesh) return;
+                o.frustumCulled = false; // tránh mesh biến mất khi xoay
+                o.material = Array.isArray(o.material) ? o.material.map(convert) : convert(o.material);
+                if (DEBUG_MAMBO) console.log('[Mambo]', o.name, o.material.name, !!o.material.map);
+            });
+        }
+
+        // Tạo bản sao độc lập của Mambo (SkeletonUtils giữ đúng khung xương nếu model có animation/skin)
+        async function cloneMambo(renderer) {
+            const src = await mamboSourcePromise;
+            if (!src) return null;
+            const clone = SkeletonUtils.clone(src);
+            fixMamboMaterials(clone, renderer);
+            return clone;
+        }
 
         function createFallbackMambo3D() {
             const group = new THREE.Group();
@@ -1132,7 +1207,6 @@
         function normalizeModelToCenter(obj, targetSize = 2.0, yOffset = 0) {
             const box = new THREE.Box3().setFromObject(obj);
             const size = box.getSize(new THREE.Vector3());
-            const center = box.getCenter(new THREE.Vector3());
             const maxDim = Math.max(size.x, size.y, size.z) || 1;
             const scale = targetSize / maxDim;
 
@@ -1146,19 +1220,42 @@
             return obj;
         }
 
+        // Giữ canvas luôn khớp kích thước khung chứa (tránh bị cắt/lệch khi layout đổi)
+        function bindCanvasToElement(el, renderer, camera) {
+            renderer.domElement.style.display = 'block';
+            renderer.domElement.style.width = '100%';
+            renderer.domElement.style.height = '100%';
+            const sync = () => {
+                const w = el.clientWidth, h = el.clientHeight;
+                if (!w || !h) return;
+                renderer.setSize(w, h, false);
+                camera.aspect = w / h;
+                camera.updateProjectionMatrix();
+            };
+            new ResizeObserver(sync).observe(el);
+            sync();
+        }
+
+        // Chỉ nhìn theo chuột khi đang ở Trang chủ
+        function isOnHomePage() {
+            const portal = document.getElementById('groupPortal');
+            const portalVisible = portal && getComputedStyle(portal).display !== 'none';
+            return portalVisible && document.getElementById('homeView').classList.contains('active');
+        }
+
         // ---------------------------------------------------------------------
         // 1. LINH VẬT MAMBO Ở CHÍNH GIỮA MÉP DƯỚI MÀN HÌNH
         // ---------------------------------------------------------------------
         const dockEl = document.getElementById('mamboDock');
         const dockScene = new THREE.Scene();
-        const dockCamera = new THREE.PerspectiveCamera(38, dockEl.clientWidth / Math.max(1, dockEl.clientHeight), 0.1, 50);
+        const dockCamera = new THREE.PerspectiveCamera(38, 196 / 136, 0.1, 50);
         dockCamera.position.set(0, 0.1, 4.0);
 
         const dockRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-        dockRenderer.setSize(dockEl.clientWidth, dockEl.clientHeight);
         dockRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         dockRenderer.outputColorSpace = THREE.SRGBColorSpace;
         dockEl.appendChild(dockRenderer.domElement);
+        bindCanvasToElement(dockEl, dockRenderer, dockCamera);
 
         dockScene.add(new THREE.AmbientLight(0xffffff, 1.5));
         const dockKeyLight = new THREE.DirectionalLight(0xfff1f5, 1.6);
@@ -1171,13 +1268,12 @@
         dockRoot.add(dockFallback);
         dockScene.add(dockRoot);
 
-        let dockCustomModel = null;
-        loader.load(MAMBO_GLB_URL, (gltf) => {
+        cloneMambo(dockRenderer).then((model) => {
+            if (!model) return;
             dockRoot.remove(dockFallback);
-            dockCustomModel = gltf.scene;
-            normalizeModelToCenter(dockCustomModel, 2.25, -0.05);
-            dockRoot.add(dockCustomModel);
-        }, undefined, () => {});
+            normalizeModelToCenter(model, 2.25, -0.05);
+            dockRoot.add(model);
+        });
 
         let mouseNormX = 0;
         let mouseNormY = 0;
@@ -1188,47 +1284,41 @@
             mouseNormY = (e.clientY / Math.max(1, window.innerHeight)) * 2 - 1;
         }, { passive: true });
 
-        window.addEventListener('resize', () => {
-            if (!dockEl.clientWidth || !dockEl.clientHeight) return;
-            dockCamera.aspect = dockEl.clientWidth / dockEl.clientHeight;
-            dockCamera.updateProjectionMatrix();
-            dockRenderer.setSize(dockEl.clientWidth, dockEl.clientHeight);
-        });
-
         // ---------------------------------------------------------------------
-        // 2. MINIGAME THẢ CÀ RỐT CHO MAMBO ĂN (ĐỨNG GIỮA KHUNG RÕ RÀNG)
+        // 2. MINIGAME THẢ CÀ RỐT — DÙNG CHUNG MODEL MAMBO VỚI DOCK
         // ---------------------------------------------------------------------
         const arenaEl = document.getElementById('carrotArena');
         const gameScene = new THREE.Scene();
-        const gameCamera = new THREE.PerspectiveCamera(42, arenaEl.clientWidth / Math.max(1, arenaEl.clientHeight), 0.1, 60);
+        const gameCamera = new THREE.PerspectiveCamera(42, 2.5, 0.1, 60);
         gameCamera.position.set(0, 0.2, 7.6);
 
         const gameRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-        gameRenderer.setSize(arenaEl.clientWidth, arenaEl.clientHeight);
         gameRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         gameRenderer.outputColorSpace = THREE.SRGBColorSpace;
         arenaEl.appendChild(gameRenderer.domElement);
+        bindCanvasToElement(arenaEl, gameRenderer, gameCamera);
 
         gameScene.add(new THREE.AmbientLight(0xffffff, 1.55));
         const gameLight = new THREE.DirectionalLight(0xfff7ed, 1.7);
         gameLight.position.set(3, 6, 5);
         gameScene.add(gameLight);
 
-        // Đứng ở giữa khung (y = -0.35, x = 0) để thấy trọn vẹn cả người và đầu Mambo
+        // Mambo đứng sát đáy khung, thấy trọn cả người (cao ~2.35 → từ y≈-2.7 đến y≈-0.35)
+        const GAME_BASE_Y = -1.5;
         const eaterPivot = new THREE.Group();
-        eaterPivot.position.set(0, -0.35, 0);
+        eaterPivot.position.set(0, GAME_BASE_Y, 0);
         gameScene.add(eaterPivot);
 
         const eaterFallback = createFallbackMambo3D();
         normalizeModelToCenter(eaterFallback, 2.2, 0);
         eaterPivot.add(eaterFallback);
 
-        loader.load(MAMBO_GLB_URL, (gltf) => {
+        cloneMambo(gameRenderer).then((model) => {
+            if (!model) return;
             eaterPivot.remove(eaterFallback);
-            const customGameMambo = gltf.scene;
-            normalizeModelToCenter(customGameMambo, 2.35, 0);
-            eaterPivot.add(customGameMambo);
-        }, undefined, () => {});
+            normalizeModelToCenter(model, 2.35, 0);
+            eaterPivot.add(model);
+        });
 
         let mamboTargetX = 0;
         let score = 0;
@@ -1294,18 +1384,13 @@
             }
         };
 
-        window.addEventListener('resize', () => {
-            if (!arenaEl.clientWidth || !arenaEl.clientHeight) return;
-            gameCamera.aspect = arenaEl.clientWidth / arenaEl.clientHeight;
-            gameCamera.updateProjectionMatrix();
-            gameRenderer.setSize(arenaEl.clientWidth, arenaEl.clientHeight);
-        });
-
         function animateAll() {
             requestAnimationFrame(animateAll);
 
-            const targetDockYaw = mouseNormX * 0.55;
-            const targetDockPitch = mouseNormY * 0.32;
+            // --- Dock: chỉ nhìn theo chuột ở Trang chủ, các trang khác nhìn thẳng ---
+            const followMouse = isOnHomePage();
+            const targetDockYaw = followMouse ? mouseNormX * 0.55 : 0;
+            const targetDockPitch = followMouse ? mouseNormY * 0.32 : 0;
             dockRoot.rotation.y += (targetDockYaw - dockRoot.rotation.y) * 0.12;
             dockRoot.rotation.x += (targetDockPitch - dockRoot.rotation.x) * 0.12;
 
@@ -1313,12 +1398,15 @@
                 happyBoost = Math.max(0, happyBoost - 0.04);
                 const hop = Math.sin(happyBoost * Math.PI) * 0.25;
                 dockRoot.position.y = hop;
-                eaterPivot.position.y = -0.35 + hop;
+                eaterPivot.position.y = GAME_BASE_Y + hop;
             } else {
                 dockRoot.position.y = 0;
-                eaterPivot.position.y = -0.35;
+                eaterPivot.position.y = GAME_BASE_Y;
             }
             dockRenderer.render(dockScene, dockCamera);
+
+            // --- Minigame: bỏ qua khi khung game đang bị ẩn (không ở Trang chủ) ---
+            if (!arenaEl.offsetParent) return;
 
             if (fallingCarrots.length > 0) {
                 mamboTargetX = fallingCarrots[fallingCarrots.length - 1].mesh.position.x;
