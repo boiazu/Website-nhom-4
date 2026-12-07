@@ -57,7 +57,7 @@
             display: flex;
             flex-direction: column;
             transition: background 0.3s ease;
-            padding-bottom: 120px;
+            padding-bottom: 132px;
         }
 
         #groupPortal {
@@ -168,7 +168,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Trang chủ & Minigame */
         .home-banner {
             background: var(--card-bg);
             border-radius: 26px;
@@ -246,7 +245,7 @@
         #carrotArena {
             position: relative;
             width: 100%;
-            height: 360px;
+            height: 390px;
             border-radius: 20px;
             overflow: hidden;
             border: 2px dashed var(--secondary);
@@ -261,7 +260,6 @@
             text-align: center;
         }
 
-        /* Lưới thành viên */
         .grid-container {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -330,7 +328,6 @@
             filter: brightness(1.05);
         }
 
-        /* Lưới bài tập từng bài */
         .task-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -370,7 +367,6 @@
             max-width: 170px;
         }
 
-        /* Chi tiết bài tập */
         .btn-back {
             background: var(--card-bg);
             color: var(--text-color);
@@ -428,14 +424,13 @@
             opacity: 0.78;
         }
 
-        /* Linh vật Mambo ở chính giữa mép dưới màn hình giống GitHub */
         #mamboDock {
             position: fixed;
-            bottom: 0;
+            bottom: 4px;
             left: 50%;
             transform: translateX(-50%);
-            width: 176px;
-            height: 118px;
+            width: 196px;
+            height: 136px;
             z-index: 999;
             pointer-events: auto;
             cursor: pointer;
@@ -446,7 +441,6 @@
             transform: translateX(-50%) translateY(-4px);
         }
 
-        /* Trang cá nhân độc lập */
         #standaloneProfilePage {
             display: none;
             min-height: 100vh;
@@ -604,8 +598,8 @@
             .sp-name { font-size: 1.65rem; }
             .sp-pill { padding: 8px 14px; font-size: 0.88rem; }
             .doc-iframe-container iframe { height: 500px; }
-            #carrotArena { height: 300px; }
-            #mamboDock { width: 144px; height: 98px; }
+            #carrotArena { height: 320px; }
+            #mamboDock { width: 156px; height: 108px; }
         }
     </style>
 </head>
@@ -642,7 +636,6 @@
         </nav>
 
         <main>
-            <!-- TRANG CHỦ + MINIGAME THẢ CÀ RỐT CHO MAMBO ĂN -->
             <section id="homeView" class="view-section active">
                 <div class="home-banner">
                     <h2>Chào mừng đến với góc học tập & giải trí của Nhóm 4</h2>
@@ -707,7 +700,6 @@
         </footer>
     </div>
 
-    <!-- LINH VẬT MAMBO ĐẶT CHÍNH GIỮA MÉP DƯỚI MÀN HÌNH GIỐNG GITHUB -->
     <div id="mamboDock" title="Mambo đang nhìn theo chuột của bạn! Bấm để thả cà rốt" onclick="dropCarrotCenter()"></div>
 
     <div id="standaloneProfilePage"></div>
@@ -1055,12 +1047,10 @@
         handleHashRoute();
     </script>
 
-    <!-- THREE.JS: LINH VẬT MAMBO (CHÍNH GIỮA MÉP DƯỚI) + MINIGAME THẢ CÀ RỐT -->
     <script type="module">
         import * as THREE from 'three';
         import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
-        // Đường dẫn model sau khi xuất từ Blender (.blend -> .glb) và giải nén realistic_carrot_3d_model.zip
         const MAMBO_GLB_URL = './assets/models/mambo.glb';
         const CARROT_GLTF_URL = './assets/models/carrot/scene.gltf';
 
@@ -1069,27 +1059,7 @@
 
         loader.load(CARROT_GLTF_URL, (gltf) => {
             loadedCarrotTemplate = gltf.scene;
-        }, undefined, () => {
-            // Dùng mô hình cà rốt 3D dự phòng khi chưa tải file lên thư mục ./assets/models/carrot/
-        });
-
-        // ---------------------------------------------------------------------
-        // 1. LINH VẬT MAMBO Ở CHÍNH GIỮA MÉP DƯỚI MÀN HÌNH (THEO DÕI CHUỘT)
-        // ---------------------------------------------------------------------
-        const dockEl = document.getElementById('mamboDock');
-        const dockScene = new THREE.Scene();
-        const dockCamera = new THREE.PerspectiveCamera(36, dockEl.clientWidth / Math.max(1, dockEl.clientHeight), 0.1, 50);
-        dockCamera.position.set(0, 0.35, 3.4);
-
-        const dockRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-        dockRenderer.setSize(dockEl.clientWidth, dockEl.clientHeight);
-        dockRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-        dockEl.appendChild(dockRenderer.domElement);
-
-        dockScene.add(new THREE.AmbientLight(0xffffff, 1.35));
-        const dockKeyLight = new THREE.DirectionalLight(0xfff1f5, 1.5);
-        dockKeyLight.position.set(2, 4, 3);
-        dockScene.add(dockKeyLight);
+        }, undefined, () => {});
 
         function createFallbackMambo3D() {
             const group = new THREE.Group();
@@ -1100,65 +1070,113 @@
             const shineMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
             const cheekMat = new THREE.MeshBasicMaterial({ color: 0xff7aa2 });
 
+            const bodyPivot = new THREE.Group();
+
+            const torso = new THREE.Mesh(new THREE.SphereGeometry(0.62, 24, 20), furMat);
+            torso.position.set(0, -0.78, 0);
+            torso.scale.set(0.95, 0.92, 0.85);
+            bodyPivot.add(torso);
+
+            const chest = new THREE.Mesh(new THREE.SphereGeometry(0.42, 18, 16), bellyMat);
+            chest.position.set(0, -0.76, 0.36);
+            chest.scale.set(0.85, 0.9, 0.5);
+            bodyPivot.add(chest);
+
             const headGroup = new THREE.Group();
-            const headMesh = new THREE.Mesh(new THREE.SphereGeometry(0.85, 28, 24), furMat);
-            headMesh.scale.set(1.08, 0.96, 0.95);
+            headGroup.position.set(0, 0.12, 0.05);
+
+            const headMesh = new THREE.Mesh(new THREE.SphereGeometry(0.76, 28, 24), furMat);
+            headMesh.scale.set(1.06, 0.96, 0.94);
             headGroup.add(headMesh);
 
-            const snoutMesh = new THREE.Mesh(new THREE.SphereGeometry(0.42, 20, 16), bellyMat);
-            snoutMesh.position.set(0, -0.18, 0.72);
+            const snoutMesh = new THREE.Mesh(new THREE.SphereGeometry(0.38, 20, 16), bellyMat);
+            snoutMesh.position.set(0, -0.16, 0.65);
             snoutMesh.scale.set(1.15, 0.85, 0.85);
             headGroup.add(snoutMesh);
 
-            [-0.45, 0.45].forEach((xPos, idx) => {
-                const ear = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.75, 16), furMat);
-                ear.position.set(xPos, 0.88, -0.05);
+            [-0.42, 0.42].forEach((xPos, idx) => {
+                const ear = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.72, 16), furMat);
+                ear.position.set(xPos, 0.82, -0.05);
                 ear.rotation.z = idx === 0 ? 0.25 : -0.25;
                 headGroup.add(ear);
 
-                const inner = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.48, 12), earInnerMat);
-                inner.position.set(xPos * 0.96, 0.84, 0.06);
+                const inner = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.46, 12), earInnerMat);
+                inner.position.set(xPos * 0.96, 0.78, 0.05);
                 inner.rotation.z = idx === 0 ? 0.25 : -0.25;
                 headGroup.add(inner);
 
-                const eye = new THREE.Mesh(new THREE.SphereGeometry(0.13, 16, 16), eyeMat);
-                eye.position.set(xPos * 0.72, 0.08, 0.74);
+                const eye = new THREE.Mesh(new THREE.SphereGeometry(0.12, 16, 16), eyeMat);
+                eye.position.set(xPos * 0.72, 0.08, 0.66);
                 headGroup.add(eye);
 
-                const gleam = new THREE.Mesh(new THREE.SphereGeometry(0.048, 10, 10), shineMat);
-                gleam.position.set(xPos * 0.72 - 0.04, 0.13, 0.85);
+                const gleam = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 10), shineMat);
+                gleam.position.set(xPos * 0.72 - 0.035, 0.12, 0.76);
                 headGroup.add(gleam);
 
-                const cheek = new THREE.Mesh(new THREE.SphereGeometry(0.14, 14, 10), cheekMat);
-                cheek.position.set(xPos * 1.12, -0.14, 0.65);
+                const cheek = new THREE.Mesh(new THREE.SphereGeometry(0.13, 14, 10), cheekMat);
+                cheek.position.set(xPos * 1.08, -0.13, 0.58);
                 cheek.scale.set(1.2, 0.65, 0.4);
                 headGroup.add(cheek);
             });
 
-            const nose = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 12), earInnerMat);
-            nose.position.set(0, -0.08, 1.06);
+            const nose = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 12), earInnerMat);
+            nose.position.set(0, -0.07, 0.96);
             headGroup.add(nose);
 
-            group.add(headGroup);
+            bodyPivot.add(headGroup);
+            group.add(bodyPivot);
             group.userData.head = headGroup;
             return group;
         }
 
-        const mamboMascot = createFallbackMambo3D();
-        mamboMascot.position.set(0, -0.35, 0);
-        dockScene.add(mamboMascot);
-
-        loader.load(MAMBO_GLB_URL, (gltf) => {
-            dockScene.remove(mamboMascot);
-            const customModel = gltf.scene;
-            const box = new THREE.Box3().setFromObject(customModel);
+        function normalizeModelToCenter(obj, targetSize = 2.0, yOffset = 0) {
+            const box = new THREE.Box3().setFromObject(obj);
             const size = box.getSize(new THREE.Vector3());
+            const center = box.getCenter(new THREE.Vector3());
             const maxDim = Math.max(size.x, size.y, size.z) || 1;
-            const scale = 1.65 / maxDim;
-            customModel.scale.setScalar(scale);
-            customModel.position.set(0, -0.75, 0);
-            dockScene.add(customModel);
-            mamboMascot.userData.custom = customModel;
+            const scale = targetSize / maxDim;
+
+            obj.scale.multiplyScalar(scale);
+
+            const scaledBox = new THREE.Box3().setFromObject(obj);
+            const scaledCenter = scaledBox.getCenter(new THREE.Vector3());
+            obj.position.x -= scaledCenter.x;
+            obj.position.z -= scaledCenter.z;
+            obj.position.y += (yOffset - scaledCenter.y);
+            return obj;
+        }
+
+        // ---------------------------------------------------------------------
+        // 1. LINH VẬT MAMBO Ở CHÍNH GIỮA MÉP DƯỚI MÀN HÌNH
+        // ---------------------------------------------------------------------
+        const dockEl = document.getElementById('mamboDock');
+        const dockScene = new THREE.Scene();
+        const dockCamera = new THREE.PerspectiveCamera(38, dockEl.clientWidth / Math.max(1, dockEl.clientHeight), 0.1, 50);
+        dockCamera.position.set(0, 0.1, 4.0);
+
+        const dockRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        dockRenderer.setSize(dockEl.clientWidth, dockEl.clientHeight);
+        dockRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        dockRenderer.outputColorSpace = THREE.SRGBColorSpace;
+        dockEl.appendChild(dockRenderer.domElement);
+
+        dockScene.add(new THREE.AmbientLight(0xffffff, 1.5));
+        const dockKeyLight = new THREE.DirectionalLight(0xfff1f5, 1.6);
+        dockKeyLight.position.set(2, 4, 4);
+        dockScene.add(dockKeyLight);
+
+        const dockRoot = new THREE.Group();
+        const dockFallback = createFallbackMambo3D();
+        normalizeModelToCenter(dockFallback, 2.15, -0.05);
+        dockRoot.add(dockFallback);
+        dockScene.add(dockRoot);
+
+        let dockCustomModel = null;
+        loader.load(MAMBO_GLB_URL, (gltf) => {
+            dockRoot.remove(dockFallback);
+            dockCustomModel = gltf.scene;
+            normalizeModelToCenter(dockCustomModel, 2.25, -0.05);
+            dockRoot.add(dockCustomModel);
         }, undefined, () => {});
 
         let mouseNormX = 0;
@@ -1178,27 +1196,39 @@
         });
 
         // ---------------------------------------------------------------------
-        // 2. MINIGAME THẢ CÀ RỐT CHO MAMBO ĂN (TRONG #carrotArena)
+        // 2. MINIGAME THẢ CÀ RỐT CHO MAMBO ĂN (ĐỨNG GIỮA KHUNG RÕ RÀNG)
         // ---------------------------------------------------------------------
         const arenaEl = document.getElementById('carrotArena');
         const gameScene = new THREE.Scene();
         const gameCamera = new THREE.PerspectiveCamera(42, arenaEl.clientWidth / Math.max(1, arenaEl.clientHeight), 0.1, 60);
-        gameCamera.position.set(0, 1.2, 7.5);
+        gameCamera.position.set(0, 0.2, 7.6);
 
         const gameRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
         gameRenderer.setSize(arenaEl.clientWidth, arenaEl.clientHeight);
         gameRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        gameRenderer.outputColorSpace = THREE.SRGBColorSpace;
         arenaEl.appendChild(gameRenderer.domElement);
 
-        gameScene.add(new THREE.AmbientLight(0xffffff, 1.4));
-        const gameLight = new THREE.DirectionalLight(0xfff7ed, 1.6);
+        gameScene.add(new THREE.AmbientLight(0xffffff, 1.55));
+        const gameLight = new THREE.DirectionalLight(0xfff7ed, 1.7);
         gameLight.position.set(3, 6, 5);
         gameScene.add(gameLight);
 
-        const eaterMambo = createFallbackMambo3D();
-        eaterMambo.scale.setScalar(1.05);
-        eaterMambo.position.set(0, -1.65, 0);
-        gameScene.add(eaterMambo);
+        // Đứng ở giữa khung (y = -0.35, x = 0) để thấy trọn vẹn cả người và đầu Mambo
+        const eaterPivot = new THREE.Group();
+        eaterPivot.position.set(0, -0.35, 0);
+        gameScene.add(eaterPivot);
+
+        const eaterFallback = createFallbackMambo3D();
+        normalizeModelToCenter(eaterFallback, 2.2, 0);
+        eaterPivot.add(eaterFallback);
+
+        loader.load(MAMBO_GLB_URL, (gltf) => {
+            eaterPivot.remove(eaterFallback);
+            const customGameMambo = gltf.scene;
+            normalizeModelToCenter(customGameMambo, 2.35, 0);
+            eaterPivot.add(customGameMambo);
+        }, undefined, () => {});
 
         let mamboTargetX = 0;
         let score = 0;
@@ -1208,11 +1238,7 @@
         function createCarrotMesh() {
             if (loadedCarrotTemplate) {
                 const clone = loadedCarrotTemplate.clone(true);
-                const box = new THREE.Box3().setFromObject(clone);
-                const size = box.getSize(new THREE.Vector3());
-                const maxDim = Math.max(size.x, size.y, size.z) || 1;
-                clone.scale.setScalar(0.85 / maxDim);
-                clone.rotation.z = -Math.PI / 2;
+                normalizeModelToCenter(clone, 0.95, 0);
                 return clone;
             }
             const carrotGroup = new THREE.Group();
@@ -1239,8 +1265,8 @@
             gameScene.add(mesh);
             fallingCarrots.push({
                 mesh,
-                vy: -0.045,
-                spin: (Math.random() - 0.5) * 0.08
+                vy: -0.042,
+                spin: (Math.random() - 0.5) * 0.07
             });
             mamboTargetX = clampedX;
         }
@@ -1252,13 +1278,14 @@
         });
 
         window.dropCarrotCenter = function () {
-            const randomX = (Math.random() - 0.5) * 4.4;
+            const randomX = (Math.random() - 0.5) * 4.2;
             spawnCarrotAtNormalizedX(randomX);
         };
 
         window.resetCarrotGame = function () {
             score = 0;
             fedCount = 0;
+            mamboTargetX = 0;
             document.getElementById('carrotScore').textContent = '0';
             document.getElementById('carrotFed').textContent = '0';
             while (fallingCarrots.length) {
@@ -1277,37 +1304,38 @@
         function animateAll() {
             requestAnimationFrame(animateAll);
 
-            // Linh vật Mambo ở mép dưới màn hình xoay/liếc theo trỏ chuột
-            const headObj = mamboMascot.userData.custom || mamboMascot.userData.head;
-            if (headObj) {
-                const targetYaw = mouseNormX * 0.55;
-                const targetPitch = mouseNormY * 0.35;
-                headObj.rotation.y += (targetYaw - headObj.rotation.y) * 0.12;
-                headObj.rotation.x += (targetPitch - headObj.rotation.x) * 0.12;
-            }
+            const targetDockYaw = mouseNormX * 0.55;
+            const targetDockPitch = mouseNormY * 0.32;
+            dockRoot.rotation.y += (targetDockYaw - dockRoot.rotation.y) * 0.12;
+            dockRoot.rotation.x += (targetDockPitch - dockRoot.rotation.x) * 0.12;
+
             if (happyBoost > 0) {
                 happyBoost = Math.max(0, happyBoost - 0.04);
-                mamboMascot.position.y = -0.35 + Math.sin(happyBoost * Math.PI) * 0.25;
+                const hop = Math.sin(happyBoost * Math.PI) * 0.25;
+                dockRoot.position.y = hop;
+                eaterPivot.position.y = -0.35 + hop;
+            } else {
+                dockRoot.position.y = 0;
+                eaterPivot.position.y = -0.35;
             }
             dockRenderer.render(dockScene, dockCamera);
 
-            // Di chuyển Mambo trong minigame về phía củ cà rốt mới nhất
             if (fallingCarrots.length > 0) {
                 mamboTargetX = fallingCarrots[fallingCarrots.length - 1].mesh.position.x;
             }
-            eaterMambo.position.x += (mamboTargetX - eaterMambo.position.x) * 0.08;
-            eaterMambo.rotation.y = (mamboTargetX - eaterMambo.position.x) * 0.35;
+            eaterPivot.position.x += (mamboTargetX - eaterPivot.position.x) * 0.08;
+            eaterPivot.rotation.y = (mamboTargetX - eaterPivot.position.x) * 0.35;
 
             for (let i = fallingCarrots.length - 1; i >= 0; i--) {
                 const c = fallingCarrots[i];
-                c.vy -= 0.0022;
+                c.vy -= 0.002;
                 c.mesh.position.y += c.vy;
                 c.mesh.rotation.y += c.spin;
 
-                const dx = Math.abs(c.mesh.position.x - eaterMambo.position.x);
-                const dy = Math.abs(c.mesh.position.y - (eaterMambo.position.y + 0.35));
+                const dx = Math.abs(c.mesh.position.x - eaterPivot.position.x);
+                const dy = Math.abs(c.mesh.position.y - eaterPivot.position.y);
 
-                if (dx < 0.85 && dy < 0.75) {
+                if (dx < 0.95 && dy < 1.15) {
                     score += 10;
                     fedCount += 1;
                     happyBoost = 1;
