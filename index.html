@@ -6,6 +6,14 @@
     <title>Website Nhóm 4 Tin Học 12S ✨</title>
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+        }
+    }
+    </script>
     <style>
         :root {
             --bg-color: #fff5f7;
@@ -49,6 +57,7 @@
             display: flex;
             flex-direction: column;
             transition: background 0.3s ease;
+            padding-bottom: 120px;
         }
 
         #groupPortal {
@@ -59,7 +68,7 @@
 
         header {
             text-align: center;
-            padding: 30px 20px;
+            padding: 28px 20px;
             background: var(--card-bg);
             box-shadow: var(--shadow);
             border-bottom-left-radius: 30px;
@@ -68,19 +77,20 @@
         }
 
         h1 {
-            font-size: 2.2rem;
+            font-size: 2.15rem;
             color: var(--primary);
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
         .subtitle {
-            font-size: 1.1rem;
+            font-size: 1.08rem;
             opacity: 0.85;
         }
 
         .github-box {
-            margin-top: 12px;
+            margin-top: 10px;
             font-weight: 600;
+            font-size: 0.95rem;
         }
 
         .github-box a {
@@ -113,7 +123,7 @@
             display: flex;
             justify-content: center;
             gap: 12px;
-            margin: 25px 0;
+            margin: 22px 0;
             flex-wrap: wrap;
         }
 
@@ -126,7 +136,7 @@
             font-size: 0.98rem;
             color: var(--text-color);
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.25s ease;
             box-shadow: 0 4px 10px rgba(0,0,0,0.03);
         }
 
@@ -141,7 +151,7 @@
             flex: 1;
             max-width: 1050px;
             width: 92%;
-            margin: 0 auto 40px auto;
+            margin: 0 auto 32px auto;
         }
 
         .view-section {
@@ -156,6 +166,99 @@
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Trang chủ & Minigame */
+        .home-banner {
+            background: var(--card-bg);
+            border-radius: 26px;
+            padding: 28px 24px;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--accent);
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .home-banner h2 {
+            color: var(--primary);
+            font-size: 1.65rem;
+            margin-bottom: 10px;
+        }
+
+        .home-quick-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-bottom: 26px;
+        }
+
+        .quick-card {
+            background: var(--card-bg);
+            border-radius: 22px;
+            padding: 22px 18px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--accent);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quick-card i {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .minigame-box {
+            background: var(--card-bg);
+            border-radius: 26px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--accent);
+        }
+
+        .minigame-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .minigame-top h3 {
+            color: var(--primary);
+            font-size: 1.35rem;
+        }
+
+        .score-badge {
+            background: var(--bg-color);
+            border: 2px solid var(--secondary);
+            padding: 8px 16px;
+            border-radius: 16px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        #carrotArena {
+            position: relative;
+            width: 100%;
+            height: 360px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px dashed var(--secondary);
+            background: linear-gradient(180deg, #fffdf9 0%, #fff0f4 100%);
+            cursor: crosshair;
+        }
+
+        .game-hint {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            opacity: 0.82;
+            text-align: center;
         }
 
         /* Lưới thành viên */
@@ -209,10 +312,10 @@
             background: var(--primary);
             color: white;
             border: none;
-            padding: 11px 22px;
+            padding: 10px 20px;
             border-radius: 16px;
             font-weight: 700;
-            font-size: 0.96rem;
+            font-size: 0.95rem;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
@@ -320,12 +423,30 @@
 
         footer {
             text-align: center;
-            padding: 20px;
+            padding: 18px;
             font-size: 0.9rem;
-            opacity: 0.75;
+            opacity: 0.78;
         }
 
-        /* ================= TRANG CÁ NHÂN ĐỘC LẬP ================= */
+        /* Linh vật Mambo ở chính giữa mép dưới màn hình giống GitHub */
+        #mamboDock {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 176px;
+            height: 118px;
+            z-index: 999;
+            pointer-events: auto;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        #mamboDock:hover {
+            transform: translateX(-50%) translateY(-4px);
+        }
+
+        /* Trang cá nhân độc lập */
         #standaloneProfilePage {
             display: none;
             min-height: 100vh;
@@ -483,6 +604,8 @@
             .sp-name { font-size: 1.65rem; }
             .sp-pill { padding: 8px 14px; font-size: 0.88rem; }
             .doc-iframe-container iframe { height: 500px; }
+            #carrotArena { height: 300px; }
+            #mamboDock { width: 144px; height: 98px; }
         }
     </style>
 </head>
@@ -497,7 +620,7 @@
             </div>
             <h1>✨ Nhóm 4 Tin Học 12 Sinh ✨</h1>
             <p class="subtitle">Chúng em yêu tin học :333</p>
-            
+
             <div class="github-box">
                 Link github:<br>
                 <a href="https://github.com/boiazu/Website-nhom-4" target="_blank" rel="noopener noreferrer">
@@ -507,7 +630,10 @@
         </header>
 
         <nav>
-            <button class="tab-btn active" id="navMembers" onclick="showMembersList()">
+            <button class="tab-btn active" id="navHome" onclick="showHomePage()">
+                <i class="fa-solid fa-house"></i> Trang chủ
+            </button>
+            <button class="tab-btn" id="navMembers" onclick="showMembersList()">
                 <i class="fa-solid fa-users"></i> Thành viên nhóm
             </button>
             <button class="tab-btn" id="navTasks" onclick="showTasksList()">
@@ -516,7 +642,51 @@
         </nav>
 
         <main>
-            <section id="membersView" class="view-section active">
+            <!-- TRANG CHỦ + MINIGAME THẢ CÀ RỐT CHO MAMBO ĂN -->
+            <section id="homeView" class="view-section active">
+                <div class="home-banner">
+                    <h2>Chào mừng đến với góc học tập & giải trí của Nhóm 4</h2>
+                    <p>Nơi lưu trữ hồ sơ thành viên, toàn bộ bài tập Tin học 12 Sinh và trò chơi tương tác cùng linh vật Mambo.</p>
+                </div>
+
+                <div class="home-quick-grid">
+                    <div class="quick-card">
+                        <i class="fa-solid fa-users"></i>
+                        <h3>5 Thành viên</h3>
+                        <p>Xem trang cá nhân riêng của từng thành viên trong nhóm.</p>
+                        <button class="btn" type="button" onclick="showMembersList()">Khám phá thành viên</button>
+                    </div>
+                    <div class="quick-card">
+                        <i class="fa-solid fa-book-open"></i>
+                        <h3>9 Bài tập</h3>
+                        <p>Truy cập nhanh từng bài từ Bài 1 đến Bài 11 trên Google Docs.</p>
+                        <button class="btn" type="button" onclick="showTasksList()">Xem danh sách bài</button>
+                    </div>
+                    <div class="quick-card">
+                        <i class="fa-solid fa-carrot"></i>
+                        <h3>Minigame Mambo</h3>
+                        <p>Thả cà rốt rơi trúng Mambo để tích điểm và tăng độ no!</p>
+                        <button class="btn" type="button" onclick="dropCarrotCenter()">Thả cà rốt ngay</button>
+                    </div>
+                </div>
+
+                <div class="minigame-box">
+                    <div class="minigame-top">
+                        <h3><i class="fa-solid fa-gamepad"></i> Minigame: Thả cà rốt cho Mambo ăn</h3>
+                        <div class="score-badge">
+                            <span><i class="fa-solid fa-carrot" style="color: #f97316;"></i> Điểm: <strong id="carrotScore">0</strong></span>
+                            <span><i class="fa-solid fa-heart" style="color: #ef4444;"></i> Đã ăn: <strong id="carrotFed">0</strong></span>
+                            <button class="btn" type="button" style="padding: 6px 14px; font-size: 0.85rem;" onclick="resetCarrotGame()">Đặt lại</button>
+                        </div>
+                    </div>
+                    <div id="carrotArena" title="Bấm vào khu vực này để thả cà rốt"></div>
+                    <p class="game-hint">
+                        Bấm vào bất kỳ vị trí nào trong khung để thả củ cà rốt 3D rơi xuống — canh cho Mambo đón ăn để cộng điểm!
+                    </p>
+                </div>
+            </section>
+
+            <section id="membersView" class="view-section">
                 <div class="grid-container" id="memberGrid"></div>
             </section>
 
@@ -537,12 +707,12 @@
         </footer>
     </div>
 
+    <!-- LINH VẬT MAMBO ĐẶT CHÍNH GIỮA MÉP DƯỚI MÀN HÌNH GIỐNG GITHUB -->
+    <div id="mamboDock" title="Mambo đang nhìn theo chuột của bạn! Bấm để thả cà rốt" onclick="dropCarrotCenter()"></div>
+
     <div id="standaloneProfilePage"></div>
 
     <script>
-        // =========================================================================
-        // DANH SÁCH BÀI TẬP (MỖI BÀI 1 LINK GOOGLE DOCS RIÊNG)
-        // =========================================================================
         const exerciseData = [
             {
                 title: "Bài 1",
@@ -706,6 +876,10 @@
             if (activeNavId) {
                 document.getElementById(activeNavId).classList.add('active');
             }
+        }
+
+        function showHomePage() {
+            switchGroupView('homeView', 'navHome');
         }
 
         function showMembersList() {
@@ -879,6 +1053,278 @@
         renderMembers();
         renderExercises();
         handleHashRoute();
+    </script>
+
+    <!-- THREE.JS: LINH VẬT MAMBO (CHÍNH GIỮA MÉP DƯỚI) + MINIGAME THẢ CÀ RỐT -->
+    <script type="module">
+        import * as THREE from 'three';
+        import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+        // Đường dẫn model sau khi xuất từ Blender (.blend -> .glb) và giải nén realistic_carrot_3d_model.zip
+        const MAMBO_GLB_URL = './assets/models/mambo.glb';
+        const CARROT_GLTF_URL = './assets/models/carrot/scene.gltf';
+
+        const loader = new GLTFLoader();
+        let loadedCarrotTemplate = null;
+
+        loader.load(CARROT_GLTF_URL, (gltf) => {
+            loadedCarrotTemplate = gltf.scene;
+        }, undefined, () => {
+            // Dùng mô hình cà rốt 3D dự phòng khi chưa tải file lên thư mục ./assets/models/carrot/
+        });
+
+        // ---------------------------------------------------------------------
+        // 1. LINH VẬT MAMBO Ở CHÍNH GIỮA MÉP DƯỚI MÀN HÌNH (THEO DÕI CHUỘT)
+        // ---------------------------------------------------------------------
+        const dockEl = document.getElementById('mamboDock');
+        const dockScene = new THREE.Scene();
+        const dockCamera = new THREE.PerspectiveCamera(36, dockEl.clientWidth / Math.max(1, dockEl.clientHeight), 0.1, 50);
+        dockCamera.position.set(0, 0.35, 3.4);
+
+        const dockRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        dockRenderer.setSize(dockEl.clientWidth, dockEl.clientHeight);
+        dockRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        dockEl.appendChild(dockRenderer.domElement);
+
+        dockScene.add(new THREE.AmbientLight(0xffffff, 1.35));
+        const dockKeyLight = new THREE.DirectionalLight(0xfff1f5, 1.5);
+        dockKeyLight.position.set(2, 4, 3);
+        dockScene.add(dockKeyLight);
+
+        function createFallbackMambo3D() {
+            const group = new THREE.Group();
+            const furMat = new THREE.MeshStandardMaterial({ color: 0x6b4226, roughness: 0.65 });
+            const bellyMat = new THREE.MeshStandardMaterial({ color: 0xfff3e6, roughness: 0.7 });
+            const earInnerMat = new THREE.MeshStandardMaterial({ color: 0xff9eb5, roughness: 0.6 });
+            const eyeMat = new THREE.MeshStandardMaterial({ color: 0x1e1b24, roughness: 0.2 });
+            const shineMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+            const cheekMat = new THREE.MeshBasicMaterial({ color: 0xff7aa2 });
+
+            const headGroup = new THREE.Group();
+            const headMesh = new THREE.Mesh(new THREE.SphereGeometry(0.85, 28, 24), furMat);
+            headMesh.scale.set(1.08, 0.96, 0.95);
+            headGroup.add(headMesh);
+
+            const snoutMesh = new THREE.Mesh(new THREE.SphereGeometry(0.42, 20, 16), bellyMat);
+            snoutMesh.position.set(0, -0.18, 0.72);
+            snoutMesh.scale.set(1.15, 0.85, 0.85);
+            headGroup.add(snoutMesh);
+
+            [-0.45, 0.45].forEach((xPos, idx) => {
+                const ear = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.75, 16), furMat);
+                ear.position.set(xPos, 0.88, -0.05);
+                ear.rotation.z = idx === 0 ? 0.25 : -0.25;
+                headGroup.add(ear);
+
+                const inner = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.48, 12), earInnerMat);
+                inner.position.set(xPos * 0.96, 0.84, 0.06);
+                inner.rotation.z = idx === 0 ? 0.25 : -0.25;
+                headGroup.add(inner);
+
+                const eye = new THREE.Mesh(new THREE.SphereGeometry(0.13, 16, 16), eyeMat);
+                eye.position.set(xPos * 0.72, 0.08, 0.74);
+                headGroup.add(eye);
+
+                const gleam = new THREE.Mesh(new THREE.SphereGeometry(0.048, 10, 10), shineMat);
+                gleam.position.set(xPos * 0.72 - 0.04, 0.13, 0.85);
+                headGroup.add(gleam);
+
+                const cheek = new THREE.Mesh(new THREE.SphereGeometry(0.14, 14, 10), cheekMat);
+                cheek.position.set(xPos * 1.12, -0.14, 0.65);
+                cheek.scale.set(1.2, 0.65, 0.4);
+                headGroup.add(cheek);
+            });
+
+            const nose = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 12), earInnerMat);
+            nose.position.set(0, -0.08, 1.06);
+            headGroup.add(nose);
+
+            group.add(headGroup);
+            group.userData.head = headGroup;
+            return group;
+        }
+
+        const mamboMascot = createFallbackMambo3D();
+        mamboMascot.position.set(0, -0.35, 0);
+        dockScene.add(mamboMascot);
+
+        loader.load(MAMBO_GLB_URL, (gltf) => {
+            dockScene.remove(mamboMascot);
+            const customModel = gltf.scene;
+            const box = new THREE.Box3().setFromObject(customModel);
+            const size = box.getSize(new THREE.Vector3());
+            const maxDim = Math.max(size.x, size.y, size.z) || 1;
+            const scale = 1.65 / maxDim;
+            customModel.scale.setScalar(scale);
+            customModel.position.set(0, -0.75, 0);
+            dockScene.add(customModel);
+            mamboMascot.userData.custom = customModel;
+        }, undefined, () => {});
+
+        let mouseNormX = 0;
+        let mouseNormY = 0;
+        let happyBoost = 0;
+
+        window.addEventListener('mousemove', (e) => {
+            mouseNormX = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
+            mouseNormY = (e.clientY / Math.max(1, window.innerHeight)) * 2 - 1;
+        }, { passive: true });
+
+        window.addEventListener('resize', () => {
+            if (!dockEl.clientWidth || !dockEl.clientHeight) return;
+            dockCamera.aspect = dockEl.clientWidth / dockEl.clientHeight;
+            dockCamera.updateProjectionMatrix();
+            dockRenderer.setSize(dockEl.clientWidth, dockEl.clientHeight);
+        });
+
+        // ---------------------------------------------------------------------
+        // 2. MINIGAME THẢ CÀ RỐT CHO MAMBO ĂN (TRONG #carrotArena)
+        // ---------------------------------------------------------------------
+        const arenaEl = document.getElementById('carrotArena');
+        const gameScene = new THREE.Scene();
+        const gameCamera = new THREE.PerspectiveCamera(42, arenaEl.clientWidth / Math.max(1, arenaEl.clientHeight), 0.1, 60);
+        gameCamera.position.set(0, 1.2, 7.5);
+
+        const gameRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        gameRenderer.setSize(arenaEl.clientWidth, arenaEl.clientHeight);
+        gameRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        arenaEl.appendChild(gameRenderer.domElement);
+
+        gameScene.add(new THREE.AmbientLight(0xffffff, 1.4));
+        const gameLight = new THREE.DirectionalLight(0xfff7ed, 1.6);
+        gameLight.position.set(3, 6, 5);
+        gameScene.add(gameLight);
+
+        const eaterMambo = createFallbackMambo3D();
+        eaterMambo.scale.setScalar(1.05);
+        eaterMambo.position.set(0, -1.65, 0);
+        gameScene.add(eaterMambo);
+
+        let mamboTargetX = 0;
+        let score = 0;
+        let fedCount = 0;
+        const fallingCarrots = [];
+
+        function createCarrotMesh() {
+            if (loadedCarrotTemplate) {
+                const clone = loadedCarrotTemplate.clone(true);
+                const box = new THREE.Box3().setFromObject(clone);
+                const size = box.getSize(new THREE.Vector3());
+                const maxDim = Math.max(size.x, size.y, size.z) || 1;
+                clone.scale.setScalar(0.85 / maxDim);
+                clone.rotation.z = -Math.PI / 2;
+                return clone;
+            }
+            const carrotGroup = new THREE.Group();
+            const body = new THREE.Mesh(
+                new THREE.ConeGeometry(0.18, 0.72, 16),
+                new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.5 })
+            );
+            body.rotation.x = Math.PI;
+            carrotGroup.add(body);
+
+            const leaf = new THREE.Mesh(
+                new THREE.ConeGeometry(0.14, 0.28, 10),
+                new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.6 })
+            );
+            leaf.position.set(0, 0.46, 0);
+            carrotGroup.add(leaf);
+            return carrotGroup;
+        }
+
+        function spawnCarrotAtNormalizedX(normX) {
+            const clampedX = Math.max(-3.2, Math.min(3.2, normX));
+            const mesh = createCarrotMesh();
+            mesh.position.set(clampedX, 2.8, 0);
+            gameScene.add(mesh);
+            fallingCarrots.push({
+                mesh,
+                vy: -0.045,
+                spin: (Math.random() - 0.5) * 0.08
+            });
+            mamboTargetX = clampedX;
+        }
+
+        arenaEl.addEventListener('click', (e) => {
+            const rect = arenaEl.getBoundingClientRect();
+            const relX = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
+            spawnCarrotAtNormalizedX(relX * 3.2);
+        });
+
+        window.dropCarrotCenter = function () {
+            const randomX = (Math.random() - 0.5) * 4.4;
+            spawnCarrotAtNormalizedX(randomX);
+        };
+
+        window.resetCarrotGame = function () {
+            score = 0;
+            fedCount = 0;
+            document.getElementById('carrotScore').textContent = '0';
+            document.getElementById('carrotFed').textContent = '0';
+            while (fallingCarrots.length) {
+                const item = fallingCarrots.pop();
+                gameScene.remove(item.mesh);
+            }
+        };
+
+        window.addEventListener('resize', () => {
+            if (!arenaEl.clientWidth || !arenaEl.clientHeight) return;
+            gameCamera.aspect = arenaEl.clientWidth / arenaEl.clientHeight;
+            gameCamera.updateProjectionMatrix();
+            gameRenderer.setSize(arenaEl.clientWidth, arenaEl.clientHeight);
+        });
+
+        function animateAll() {
+            requestAnimationFrame(animateAll);
+
+            // Linh vật Mambo ở mép dưới màn hình xoay/liếc theo trỏ chuột
+            const headObj = mamboMascot.userData.custom || mamboMascot.userData.head;
+            if (headObj) {
+                const targetYaw = mouseNormX * 0.55;
+                const targetPitch = mouseNormY * 0.35;
+                headObj.rotation.y += (targetYaw - headObj.rotation.y) * 0.12;
+                headObj.rotation.x += (targetPitch - headObj.rotation.x) * 0.12;
+            }
+            if (happyBoost > 0) {
+                happyBoost = Math.max(0, happyBoost - 0.04);
+                mamboMascot.position.y = -0.35 + Math.sin(happyBoost * Math.PI) * 0.25;
+            }
+            dockRenderer.render(dockScene, dockCamera);
+
+            // Di chuyển Mambo trong minigame về phía củ cà rốt mới nhất
+            if (fallingCarrots.length > 0) {
+                mamboTargetX = fallingCarrots[fallingCarrots.length - 1].mesh.position.x;
+            }
+            eaterMambo.position.x += (mamboTargetX - eaterMambo.position.x) * 0.08;
+            eaterMambo.rotation.y = (mamboTargetX - eaterMambo.position.x) * 0.35;
+
+            for (let i = fallingCarrots.length - 1; i >= 0; i--) {
+                const c = fallingCarrots[i];
+                c.vy -= 0.0022;
+                c.mesh.position.y += c.vy;
+                c.mesh.rotation.y += c.spin;
+
+                const dx = Math.abs(c.mesh.position.x - eaterMambo.position.x);
+                const dy = Math.abs(c.mesh.position.y - (eaterMambo.position.y + 0.35));
+
+                if (dx < 0.85 && dy < 0.75) {
+                    score += 10;
+                    fedCount += 1;
+                    happyBoost = 1;
+                    document.getElementById('carrotScore').textContent = String(score);
+                    document.getElementById('carrotFed').textContent = String(fedCount);
+                    gameScene.remove(c.mesh);
+                    fallingCarrots.splice(i, 1);
+                } else if (c.mesh.position.y < -3.2) {
+                    gameScene.remove(c.mesh);
+                    fallingCarrots.splice(i, 1);
+                }
+            }
+
+            gameRenderer.render(gameScene, gameCamera);
+        }
+
+        animateAll();
     </script>
 </body>
 </html>
