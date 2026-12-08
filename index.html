@@ -765,6 +765,69 @@
             }
         ];
 
+        const presentationData = [
+            {
+                title: "Bài 2",
+                topic: "Trí tuệ nhân tạo trong khoa học và đời sống",
+                subtitle: "Nhấn nút để xem slide thuyết trình",
+                canvaLink: "https://canva.link/owjx8o9fjhdsj4t"
+            },
+            {
+                title: "Bài 6",
+                topic: "Giao tiếp và ứng xử trong không gian mạng",
+                subtitle: "Nhấn nút để xem slide thuyết trình",
+                canvaLink: "https://canva.link/vjhddhwsip7vysj"
+            }
+        ];
+
+        function showPresentationsList() {
+            switchGroupView('presentationsView', 'navPresentations');
+        }
+
+        function renderPresentations() {
+            const grid = document.getElementById('presentationGrid');
+            if (!grid) return;
+            grid.innerHTML = presentationData.map((item, index) => `
+                <div class="task-tile">
+                    <div class="task-tile-title">${escapeHTML(item.title)}</div>
+                    <p style="font-weight: 700; font-size: 0.98rem; line-height: 1.4;">${escapeHTML(item.topic)}</p>
+                    <p class="task-tile-sub">${escapeHTML(item.subtitle || 'Nhấn nút để xem slide thuyết trình')}</p>
+                    <button class="btn task-tile-btn" type="button" onclick="openPresentationPage(${index})">
+                        Xem ${escapeHTML(item.title)}
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function openPresentationPage(index) {
+            const item = presentationData[index];
+            if (!item) return;
+
+            const safeCanvaLink = escapeHTML(item.canvaLink);
+            const detailContainer = document.getElementById('presentationDetailContent');
+            detailContainer.innerHTML = `
+                <div class="task-detail-header">
+                    <div>
+                        <h2><i class="fa-solid fa-display"></i> ${escapeHTML(item.title)}</h2>
+                        <p style="margin-top: 4px; font-weight: 700; opacity: 0.9;">${escapeHTML(item.topic)}</p>
+                    </div>
+                    <a href="${safeCanvaLink}" target="_blank" rel="noopener noreferrer" class="btn">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Mở slide trên Canva
+                    </a>
+                </div>
+                <p style="opacity: 0.85;">
+                    Bài thuyết trình của Nhóm 4 Tin học 12 Sinh. Nếu khung xem trước bên dưới bị Canva chặn hiển thị, hãy nhấn nút <strong>Mở slide trên Canva</strong> để xem trọn vẹn:
+                </p>
+                <div class="doc-iframe-container">
+                    <iframe src="${safeCanvaLink}" loading="lazy" allowfullscreen allow="fullscreen"></iframe>
+                </div>
+            `;
+
+            switchGroupView('presentationDetailView', 'navPresentations');
+        }
+
+        renderPresentations();
+
         const members = [
             {
                 slug: "le-nhat-quy",
