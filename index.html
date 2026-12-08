@@ -201,6 +201,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: space-between;
             gap: 10px;
         }
 
@@ -239,6 +240,7 @@
             font-weight: 700;
             display: inline-flex;
             align-items: center;
+            flex-wrap: wrap;
             gap: 14px;
         }
 
@@ -659,6 +661,12 @@
                         <button class="btn" type="button" onclick="showTasksList()">Xem danh sách bài</button>
                     </div>
                     <div class="quick-card">
+                        <i class="fa-solid fa-display"></i>
+                        <h3>2 Bài thuyết trình</h3>
+                        <p>Xem slide thuyết trình Bài 2 và Bài 6 trên Canva.</p>
+                        <button class="btn" type="button" onclick="showPresentationsList()">Xem thuyết trình</button>
+                    </div>
+                    <div class="quick-card">
                         <i class="fa-solid fa-carrot"></i>
                         <h3>Minigame Mambo</h3>
                         <p>Thả cà rốt rơi trúng Mambo để tích điểm và tăng độ no!</p>
@@ -691,11 +699,13 @@
             </section>
 
             <section id="taskDetailView" class="view-section">
-                <button class="btn btn-back" onclick="showTasksList()">
+                <button class="btn btn-back" type="button" onclick="showTasksList()">
                     <i class="fa-solid fa-arrow-left"></i> Quay lại danh sách bài tập
                 </button>
                 <div id="taskDetailContent" class="task-detail-card"></div>
-                <section id="presentationsView" class="view-section">
+            </section>
+
+            <section id="presentationsView" class="view-section">
                 <div class="task-grid" id="presentationGrid"></div>
             </section>
 
@@ -712,7 +722,7 @@
         </footer>
     </div>
 
-    <div id="mamboDock" title="Mambo đang nhìn theo chuột của bạn! Bấm để thả cà rốt" onclick="dropCarrotCenter()"></div>
+    <div id="mamboDock" title="Mambo đang nhìn theo chuột! Bấm để tick nhẹ + phát tiếng"></div>
 
     <div id="standaloneProfilePage"></div>
 
@@ -779,54 +789,6 @@
                 canvaLink: "https://canva.link/vjhddhwsip7vysj"
             }
         ];
-
-        function showPresentationsList() {
-            switchGroupView('presentationsView', 'navPresentations');
-        }
-
-        function renderPresentations() {
-            const grid = document.getElementById('presentationGrid');
-            if (!grid) return;
-            grid.innerHTML = presentationData.map((item, index) => `
-                <div class="task-tile">
-                    <div class="task-tile-title">${escapeHTML(item.title)}</div>
-                    <p style="font-weight: 700; font-size: 0.98rem; line-height: 1.4;">${escapeHTML(item.topic)}</p>
-                    <p class="task-tile-sub">${escapeHTML(item.subtitle || 'Nhấn nút để xem slide thuyết trình')}</p>
-                    <button class="btn task-tile-btn" type="button" onclick="openPresentationPage(${index})">
-                        Xem ${escapeHTML(item.title)}
-                    </button>
-                </div>
-            `).join('');
-        }
-
-        function openPresentationPage(index) {
-            const item = presentationData[index];
-            if (!item) return;
-
-            const safeCanvaLink = escapeHTML(item.canvaLink);
-            const detailContainer = document.getElementById('presentationDetailContent');
-            detailContainer.innerHTML = `
-                <div class="task-detail-header">
-                    <div>
-                        <h2><i class="fa-solid fa-display"></i> ${escapeHTML(item.title)}</h2>
-                        <p style="margin-top: 4px; font-weight: 700; opacity: 0.9;">${escapeHTML(item.topic)}</p>
-                    </div>
-                    <a href="${safeCanvaLink}" target="_blank" rel="noopener noreferrer" class="btn">
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Mở slide trên Canva
-                    </a>
-                </div>
-                <p style="opacity: 0.85;">
-                    Bài thuyết trình của Nhóm 4 Tin học 12 Sinh. Nếu khung xem trước bên dưới bị Canva chặn hiển thị, hãy nhấn nút <strong>Mở slide trên Canva</strong> để xem trọn vẹn:
-                </p>
-                <div class="doc-iframe-container">
-                    <iframe src="${safeCanvaLink}" loading="lazy" allowfullscreen allow="fullscreen"></iframe>
-                </div>
-            `;
-
-            switchGroupView('presentationDetailView', 'navPresentations');
-        }
-
-        renderPresentations();
 
         const members = [
             {
@@ -955,6 +917,10 @@
 
         function showTasksList() {
             switchGroupView('tasksView', 'navTasks');
+        }
+
+        function showPresentationsList() {
+            switchGroupView('presentationsView', 'navPresentations');
         }
 
         function openMemberPage(index, updateHash = true) {
@@ -1117,8 +1083,51 @@
             switchGroupView('taskDetailView', 'navTasks');
         }
 
+        function renderPresentations() {
+            const grid = document.getElementById('presentationGrid');
+            if (!grid) return;
+            grid.innerHTML = presentationData.map((item, index) => `
+                <div class="task-tile">
+                    <div class="task-tile-title">${escapeHTML(item.title)}</div>
+                    <p style="font-weight: 700; font-size: 0.98rem; line-height: 1.4;">${escapeHTML(item.topic)}</p>
+                    <p class="task-tile-sub">${escapeHTML(item.subtitle || 'Nhấn nút để xem slide thuyết trình')}</p>
+                    <button class="btn task-tile-btn" type="button" onclick="openPresentationPage(${index})">
+                        Xem ${escapeHTML(item.title)}
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function openPresentationPage(index) {
+            const item = presentationData[index];
+            if (!item) return;
+
+            const safeCanvaLink = escapeHTML(item.canvaLink);
+            const detailContainer = document.getElementById('presentationDetailContent');
+            detailContainer.innerHTML = `
+                <div class="task-detail-header">
+                    <div>
+                        <h2><i class="fa-solid fa-display"></i> ${escapeHTML(item.title)}</h2>
+                        <p style="margin-top: 4px; font-weight: 700; opacity: 0.9;">${escapeHTML(item.topic)}</p>
+                    </div>
+                    <a href="${safeCanvaLink}" target="_blank" rel="noopener noreferrer" class="btn">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Mở slide trên Canva
+                    </a>
+                </div>
+                <p style="opacity: 0.85;">
+                    Bài thuyết trình của Nhóm 4 Tin học 12 Sinh. Nếu khung xem trước bên dưới bị Canva chặn hiển thị, hãy nhấn nút <strong>Mở slide trên Canva</strong> để xem trọn vẹn:
+                </p>
+                <div class="doc-iframe-container">
+                    <iframe src="${safeCanvaLink}" loading="lazy" allowfullscreen allow="fullscreen"></iframe>
+                </div>
+            `;
+
+            switchGroupView('presentationDetailView', 'navPresentations');
+        }
+
         renderMembers();
         renderExercises();
+        renderPresentations();
         handleHashRoute();
     </script>
 
@@ -1129,14 +1138,10 @@
 
         const MAMBO_GLB_URL = './assets/models/mambo.glb';
         const CARROT_GLTF_URL = './assets/models/carrot/scene.gltf';
-        // Nếu bạn upload file âm thanh tại ./assets/audio/mambo.mp3 thì nó sẽ tự phát
         const MAMBO_SOUND_URL = './assets/audio/mambo.mp3';
 
         const DEBUG_MAMBO = false;
 
-        // ---------------------------------------------------------------------
-        // HỆ THỐNG ÂM THANH (CÓ FILE MP3 THÌ DÙNG MP3, KHÔNG CÓ THÌ DÙNG SYNTH)
-        // ---------------------------------------------------------------------
         let soundEnabled = true;
         let audioCtx = null;
         let hasExternalAudio = false;
@@ -1157,32 +1162,37 @@
             return audioCtx;
         }
 
-        function playSynthTick() {
+        async function playSynthTick() {
             const ctx = getAudioContext();
             if (!ctx) return;
+            if (ctx.state === 'suspended') {
+                try { await ctx.resume(); } catch (_) {}
+            }
             const now = ctx.currentTime;
 
-            // Tiếng "mambo/boing" ngắn vui tai 2 nốt nâng cao độ
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
             osc.type = 'triangle';
-            osc.frequency.setValueAtTime(520, now);
-            osc.frequency.exponentialRampToValueAtTime(880, now + 0.09);
+            osc.frequency.setValueAtTime(560, now);
+            osc.frequency.exponentialRampToValueAtTime(980, now + 0.11);
 
             gain.gain.setValueAtTime(0.001, now);
-            gain.gain.linearRampToValueAtTime(0.16, now + 0.015);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+            gain.gain.linearRampToValueAtTime(0.28, now + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
 
             osc.connect(gain);
             gain.connect(ctx.destination);
             osc.start(now);
-            osc.stop(now + 0.15);
+            osc.stop(now + 0.18);
         }
 
-        function playCarrotEat() {
+        async function playCarrotEat() {
             if (!soundEnabled) return;
             const ctx = getAudioContext();
             if (!ctx) return;
+            if (ctx.state === 'suspended') {
+                try { await ctx.resume(); } catch (_) {}
+            }
             const now = ctx.currentTime;
 
             const osc = ctx.createOscillator();
@@ -1192,7 +1202,7 @@
             osc.frequency.exponentialRampToValueAtTime(1040, now + 0.11);
 
             gain.gain.setValueAtTime(0.001, now);
-            gain.gain.linearRampToValueAtTime(0.14, now + 0.015);
+            gain.gain.linearRampToValueAtTime(0.18, now + 0.015);
             gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
 
             osc.connect(gain);
@@ -1201,17 +1211,18 @@
             osc.stop(now + 0.14);
         }
 
-        function playMamboTickSound() {
+        async function playMamboTickSound() {
             if (!soundEnabled) return;
             if (hasExternalAudio) {
-                mamboAudio.currentTime = 0;
-                mamboAudio.play().catch(() => playSynthTick());
-            } else {
-                playSynthTick();
+                try {
+                    mamboAudio.currentTime = 0;
+                    await mamboAudio.play();
+                    return;
+                } catch (_) {}
             }
+            await playSynthTick();
         }
 
-        // Thêm nút bật/tắt âm thanh gọn vào thanh điểm minigame
         const scoreBadge = document.querySelector('.score-badge');
         if (scoreBadge && !document.getElementById('toggleSoundBtn')) {
             const soundBtn = document.createElement('button');
@@ -1401,9 +1412,6 @@
             return portalVisible && document.getElementById('homeView').classList.contains('active');
         }
 
-        // ---------------------------------------------------------------------
-        // 1. LINH VẬT MAMBO NHỎ Ở MÉP DƯỚI
-        // ---------------------------------------------------------------------
         const dockEl = document.getElementById('mamboDock');
         const dockScene = new THREE.Scene();
         const dockCamera = new THREE.PerspectiveCamera(38, 196 / 136, 0.1, 50);
@@ -1439,7 +1447,6 @@
         let dockTickDir = 1;
         let gameEatJump = 0;
 
-        dockEl.title = "Mambo đang nhìn theo chuột! Bấm để tick nhẹ + phát tiếng";
         dockEl.onclick = (e) => {
             e.stopPropagation();
             dockTickProgress = 1;
@@ -1452,9 +1459,6 @@
             mouseNormY = (e.clientY / Math.max(1, window.innerHeight)) * 2 - 1;
         }, { passive: true });
 
-        // ---------------------------------------------------------------------
-        // 2. MINIGAME THẢ CÀ RỐT
-        // ---------------------------------------------------------------------
         const arenaEl = document.getElementById('carrotArena');
         const gameScene = new THREE.Scene();
         const gameCamera = new THREE.PerspectiveCamera(42, 2.5, 0.1, 60);
